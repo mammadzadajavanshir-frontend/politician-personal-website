@@ -1,7 +1,10 @@
+import ContactBanner from "../../Sections/ContactSections/ContactBanner"
 
 const ContactPage = () => {
     return (
-        <div>ContactPage</div>
+        <div className="font-bold">
+            <ContactBanner />
+        </div>
     )
 }
 
