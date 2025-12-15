@@ -128,7 +128,7 @@ const CareerPage = () => {
     ]
 
     return (
-        <div className=" bg-gradient-to-br from-slate-50 via-white to-blue-50/30">
+        <div className=" bg-gradient-to-br from-slate-200 via-white to-blue-50/30" style={{ fontFamily: "zain" }}>
             <style>{`
                 @keyframes fadeInUp {
                     from {
@@ -348,7 +348,7 @@ const CareerPage = () => {
                                         </span>
 
 
-                                        <h3 className="text-xl font-semibold mt-2 mb-4 text-zinc-900">
+                                        <h3 className="text-3xl font-semibold mt-2 mb-4 text-zinc-800">
                                             {item.title}
                                         </h3>
 
