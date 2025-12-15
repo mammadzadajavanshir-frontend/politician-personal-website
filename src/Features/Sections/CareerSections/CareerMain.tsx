@@ -1,5 +1,8 @@
 import { useState, useEffect, useRef } from "react"
-import CareerBanner from "../../Sections/CareerSections/CareerBanner"
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, EffectCoverflow } from "swiper/modules";
+import { motion } from "framer-motion";
+import "swiper/swiper-bundle.css";
 
 const CareerPage = () => {
     const [activeTab, setActiveTab] = useState("timeline")
@@ -99,44 +102,33 @@ const CareerPage = () => {
     const accomplishments = [
         {
             title: "Economic Growth Initiative",
-            description: "Spearheaded legislation that increased regional GDP by 15% through strategic investment in infrastructure and technology sectors.",
-            impact: "15% GDP Growth",
+            certificateImage: "https://marketplace.canva.com/EAF5ZVffmZw/1/0/1600w/canva-modern-vintage-certificate-of-achievement-yMEujoaa8Hs.jpg",
             category: "Economic Development"
         },
         {
             title: "Education Reform Program",
-            description: "Implemented comprehensive education reforms that improved literacy rates and expanded access to quality education for underprivileged communities.",
-            impact: "20,000+ Students",
+            certificateImage: "https://marketplace.canva.com/EAF5ZVffmZw/1/0/1600w/canva-modern-vintage-certificate-of-achievement-yMEujoaa8Hs.jpg",
             category: "Education"
         },
         {
             title: "Healthcare Access Initiative",
-            description: "Established mobile healthcare clinics in rural areas, providing medical services to previously underserved populations.",
-            impact: "50,000+ Citizens",
+            certificateImage: "https://marketplace.canva.com/EAF5ZVffmZw/1/0/1600w/canva-modern-vintage-certificate-of-achievement-yMEujoaa8Hs.jpg",
             category: "Healthcare"
         },
         {
             title: "Youth Employment Program",
-            description: "Created job training and placement programs that reduced youth unemployment by 25% through partnerships with local businesses.",
-            impact: "3,000+ Jobs Created",
+            certificateImage: "https://marketplace.canva.com/EAF5ZVffmZw/1/0/1600w/canva-modern-vintage-certificate-of-achievement-yMEujoaa8Hs.jpg",
             category: "Employment"
         },
         {
             title: "Infrastructure Development",
-            description: "Oversaw the construction of critical infrastructure including roads, bridges, and public facilities that connected remote communities.",
-            impact: "12 Major Projects",
+            certificateImage: "https://marketplace.canva.com/EAF5ZVffmZw/1/0/1600w/canva-modern-vintage-certificate-of-achievement-yMEujoaa8Hs.jpg",
             category: "Infrastructure"
-        },
-        {
-            title: "Environmental Protection Act",
-            description: "Authored and passed legislation to protect natural resources and promote sustainable development practices across the region.",
-            impact: "5 Protected Zones",
-            category: "Environment"
         }
     ]
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50">
+        <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50/30">
             <style>{`
                 @keyframes fadeInUp {
                     from {
@@ -152,29 +144,40 @@ const CareerPage = () => {
                 @keyframes pulse-subtle {
                     0%, 100% {
                         opacity: 1;
+                        transform: scale(1);
                     }
                     50% {
-                        opacity: 0.8;
+                        opacity: 0.95;
+                        transform: scale(1.02);
                     }
                 }
 
                 @keyframes pulse-dot {
                     0%, 100% {
                         transform: translate(-50%, -50%) scale(1);
+                        box-shadow: 0 0 0 0 rgba(30, 58, 138, 0.4);
                     }
                     50% {
-                        transform: translate(-50%, -50%) scale(1.2);
+                        transform: translate(-50%, -50%) scale(1.1);
+                        box-shadow: 0 0 0 8px rgba(30, 58, 138, 0);
                     }
                 }
 
-                @keyframes countUp {
-                    from {
-                        opacity: 0;
-                        transform: translateY(20px);
+                @keyframes shimmer {
+                    0% {
+                        background-position: -1000px 0;
                     }
-                    to {
-                        opacity: 1;
-                        transform: translateY(0);
+                    100% {
+                        background-position: 1000px 0;
+                    }
+                }
+
+                @keyframes float {
+                    0%, 100% {
+                        transform: translateY(0px);
+                    }
+                    50% {
+                        transform: translateY(-10px);
                     }
                 }
 
@@ -190,33 +193,60 @@ const CareerPage = () => {
                     animation: pulse-dot 2s ease-in-out infinite;
                 }
 
-                .animate-countUp {
-                    animation: countUp 1s ease-out forwards;
+                .animate-float {
+                    animation: float 3s ease-in-out infinite;
+                }
+
+                .glass-effect {
+                    background: rgba(255, 255, 255, 0.7);
+                    backdrop-filter: blur(12px);
+                    -webkit-backdrop-filter: blur(12px);
+                }
+
+                .premium-shadow {
+                    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05),
+                                0 2px 4px -1px rgba(0, 0, 0, 0.03);
+                }
+
+                .premium-shadow-lg {
+                    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08),
+                                0 10px 10px -5px rgba(0, 0, 0, 0.04);
+                }
+
+                .premium-shadow-hover {
+                    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
                 }
             `}</style>
-            <CareerBanner />
+
+
 
             {/* Tab Navigation */}
-            <div className="bg-white border-b border-gray-200 sticky top-0 z-10 shadow-sm">
+            <div className="glass-effect border-b border-gray-200/50 sticky top-0 z-10 premium-shadow">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="flex space-x-8">
+                    <div className="flex space-x-1">
                         <button
                             onClick={() => setActiveTab("timeline")}
-                            className={`py-4 px-2 border-b-2 font-medium text-sm transition-colors duration-200 ${activeTab === "timeline"
-                                ? "border-blue-900 text-blue-900"
-                                : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+                            className={`relative py-4 px-6 font-medium text-lg transition-all duration-300 ${activeTab === "timeline"
+                                ? "text-blue-900"
+                                : "text-gray-600 hover:text-gray-900"
                                 }`}
                         >
-                            Career Timeline
+                            <span className="relative z-10">Career Timeline</span>
+                            {activeTab === "timeline" && (
+                                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-blue-900 to-blue-700 rounded-full"></div>
+                            )}
                         </button>
                         <button
                             onClick={() => setActiveTab("accomplishments")}
-                            className={`py-4 px-2 border-b-2 font-medium text-sm transition-colors duration-200 ${activeTab === "accomplishments"
-                                ? "border-blue-900 text-blue-900"
-                                : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+                            className={`relative py-4 px-6 font-medium text-lg transition-all duration-300 ${activeTab === "accomplishments"
+                                ? "text-blue-900"
+                                : "text-gray-600 hover:text-gray-900"
                                 }`}
                         >
-                            Key Accomplishments
+                            <span className="relative z-10">Key Accomplishments</span>
+                            {activeTab === "accomplishments" && (
+                                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-blue-900 to-blue-700 rounded-full"></div>
+                            )}
                         </button>
                     </div>
                 </div>
@@ -227,18 +257,18 @@ const CareerPage = () => {
                 {activeTab === "timeline" && (
                     <div className="space-y-12">
                         <div className="text-center mb-16 animate-fadeInUp">
-                            <h2 className="text-3xl font-bold text-gray-900 mb-4">Professional Journey</h2>
-                            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+                            <h2 className="text-4xl font-bold text-gray-900 mb-4 tracking-tight">Professional Journey</h2>
+                            <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
                                 Over 15 years of progressive leadership experience in public service and policy development
                             </p>
                         </div>
 
                         <div className="relative">
                             {/* Timeline Line */}
-                            <div className="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-0.5 bg-gradient-to-b from-blue-900 to-blue-300"></div>
+                            <div className="hidden md:block absolute left-150 transform -translate-x-1/2 h-full w-px bg-gradient-to-b from-blue-900 via-blue-400 to-transparent"></div>
 
                             {/* Timeline Events */}
-                            <div className="space-y-12">
+                            <div className="space-y-16">
                                 {timelineEvents.map((event, index) => (
                                     <div
                                         key={index}
@@ -252,20 +282,21 @@ const CareerPage = () => {
                                         style={{ transitionDelay: `${index * 100}ms` }}
                                     >
                                         {/* Content Card */}
-                                        <div className={`w-full md:w-5/12 ${index % 2 === 0 ? "md:text-right" : ""}`}>
-                                            <div className="bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all duration-500 p-6 border border-gray-100 hover:scale-105 hover:-translate-y-2">
-                                                <div className={`flex items-center space-x-3 mb-3 ${index % 2 === 0 ? "md:justify-end" : ""}`}>
-                                                    <div className="bg-blue-900 text-white p-2 rounded-lg transform transition-transform duration-300 hover:rotate-12">
+                                        <div className={`w-full md:w-5/12 ${index % 2 === 0 ? "md:text-right md:pr-12" : "md:pl-12"}`}>
+                                            <div className="group bg-white rounded-2xl premium-shadow hover:premium-shadow-hover transition-all duration-500 p-8 border border-gray-100/50 hover:border-blue-100">
+                                                <div className={`flex items-center gap-3 mb-4 ${index % 2 === 0 ? "md:justify-end" : ""}`}>
+                                                    <div className="relative bg-gradient-to-br from-blue-900 to-blue-800 text-white p-3 rounded-xl transform transition-all duration-300 group-hover:scale-110 group-hover:rotate-3 premium-shadow">
                                                         {event.icon}
+                                                        <div className="absolute inset-0 bg-white/20 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                                                     </div>
-                                                    <span className="text-sm font-semibold text-blue-900 bg-blue-50 px-3 py-1 rounded-full animate-pulse-subtle">
+                                                    <span className="text-sm font-bold text-blue-900 bg-blue-50 px-4 py-1.5 rounded-full animate-pulse-subtle">
                                                         {event.year}
                                                     </span>
                                                 </div>
-                                                <h3 className="text-xl font-bold text-gray-900 mb-2">
+                                                <h3 className="text-2xl font-bold text-gray-900 mb-2 group-hover:text-blue-900 transition-colors duration-300">
                                                     {event.title}
                                                 </h3>
-                                                <p className="text-sm font-medium text-blue-900 mb-3">
+                                                <p className="text-sm font-semibold text-blue-800 mb-4">
                                                     {event.organization}
                                                 </p>
                                                 <p className="text-gray-600 leading-relaxed">
@@ -275,7 +306,7 @@ const CareerPage = () => {
                                         </div>
 
                                         {/* Timeline Dot */}
-                                        <div className="hidden md:flex absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-blue-900 rounded-full border-4 border-white shadow-lg z-10 animate-pulse-dot"></div>
+                                        <div className="hidden md:block absolute left-152 transform -translate-x-1/2 w-4 h-4 bg-gradient-to-br from-blue-900 to-blue-700 rounded-full border-4 border-white shadow-xl z-10 animate-pulse-dot"></div>
                                     </div>
                                 ))}
                             </div>
@@ -284,56 +315,66 @@ const CareerPage = () => {
                 )}
 
                 {activeTab === "accomplishments" && (
-                    <div className="space-y-12">
-                        <div className="text-center mb-16 animate-fadeInUp">
-                            <h2 className="text-3xl font-bold text-gray-900 mb-4">Key Accomplishments</h2>
-                            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                                Tangible results and lasting impact through dedicated service and innovative solutions
-                            </p>
-                        </div>
+                    <section className="w-full px-30  overflow-hidden">
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+
+                        <Swiper
+                            effect="coverflow"
+                            centeredSlides
+                            slidesPerView="auto"
+                            grabCursor
+                            loop
+                            speed={900}
+                            autoplay={{ delay: 3200, disableOnInteraction: false }}
+                            coverflowEffect={{
+                                rotate: 0,
+                                stretch: 0,
+                                depth: 360,
+                                modifier: 3.2,
+                                slideShadows: false,
+                            }}
+                            modules={[EffectCoverflow, Autoplay]}
+                            className="max-w-7xl mx-auto"
+                        >
                             {accomplishments.map((item, index) => (
-                                <div
-                                    key={index}
-                                    data-animate
-                                    data-index={`accomplishment-${index}`}
-                                    className={`group bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden border border-gray-100 hover:-translate-y-3 hover:scale-105 ${visibleItems.has(`accomplishment-${index}`)
-                                        ? "opacity-100 translate-y-0"
-                                        : "opacity-0 translate-y-10"
-                                        }`}
-                                    style={{ transitionDelay: `${index * 100}ms` }}
-                                >
-                                    <div className="bg-gradient-to-br from-blue-900 to-blue-800 p-4 transition-all duration-500 group-hover:from-blue-800 group-hover:to-blue-900">
-                                        <span className="text-xs font-semibold text-white/80 uppercase tracking-wider">
+                                <SwiperSlide key={index} className="w-[300px] md:w-[360px]">
+                                    <motion.div
+                                        transition={{ type: "spring", stiffness: 240, damping: 18 }}
+                                        className="h-full bg-white rounded-2xl p-6  border border-zinc-200 flex flex-col"
+                                    >
+                                        <span className="text-xs uppercase tracking-wide text-zinc-500">
                                             {item.category}
                                         </span>
-                                        <h3 className="text-xl font-bold text-white mt-2 transition-transform duration-300 group-hover:translate-x-1">
+
+
+                                        <h3 className="text-xl font-semibold mt-2 mb-4 text-zinc-900">
                                             {item.title}
                                         </h3>
-                                    </div>
-                                    <div className="p-6">
-                                        <p className="text-gray-600 leading-relaxed mb-4">
-                                            {item.description}
-                                        </p>
-                                        <div className="flex items-center justify-between pt-4 border-t border-gray-100">
-                                            <span className="text-sm font-semibold text-blue-900">
-                                                Impact:
-                                            </span>
-                                            <span className="text-lg font-bold text-blue-900 transition-all duration-300 group-hover:scale-110">
-                                                {item.impact}
-                                            </span>
+
+
+                                        {/* Certificate Image */}
+                                        <div className="relative mb-4">
+                                            <div className="absolute inset-0 rounded-xl bg-gradient-to-tr from-zinc-200/40 to-transparent" />
+                                            <img
+                                                src={item.certificateImage}
+                                                alt="Certificate"
+                                                className="relative w-full h-full  rounded-xl shadow-md"
+                                            />
                                         </div>
-                                    </div>
-                                </div>
+
+
+
+
+
+                                    </motion.div>
+                                </SwiperSlide>
                             ))}
-                        </div>
-                    </div>
+                        </Swiper>
+                    </section>
                 )}
             </div>
-
-
-        </div>
+        </div >
     )
 }
 
