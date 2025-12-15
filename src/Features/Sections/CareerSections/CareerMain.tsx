@@ -128,7 +128,7 @@ const CareerPage = () => {
     ]
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50/30">
+        <div className=" bg-gradient-to-br from-slate-50 via-white to-blue-50/30">
             <style>{`
                 @keyframes fadeInUp {
                     from {
@@ -315,7 +315,7 @@ const CareerPage = () => {
                 )}
 
                 {activeTab === "accomplishments" && (
-                    <section className="w-full px-30  overflow-hidden">
+                    <section className="w-full px-0 lg:px-40 overflow-hidden">
 
 
 
