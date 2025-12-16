@@ -6,6 +6,7 @@ import NewsPage from "./Features/Pages/News";
 import CareerPage from "./Features/Pages/Career";
 import MediaPage from "./Features/Pages/Media";
 import HomePage from "./Features/Pages/Home";
+import NewsDetail from "./Features/Pages/News/NewsDetail";
 
 export const router = createBrowserRouter([
     {
@@ -35,7 +36,12 @@ export const router = createBrowserRouter([
             {
                 path: "/career",
                 element: <CareerPage />,
-            }
+            },
+
+            {
+                path: '/news/:slug',
+                element: <NewsDetail />,
+            },
 
         ]
     }
