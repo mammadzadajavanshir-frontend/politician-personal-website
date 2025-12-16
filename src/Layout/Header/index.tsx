@@ -12,7 +12,7 @@ const Header = () => {
                 <div className="flex justify-between items-center h-24">
                     {/* Logo section */}
                     <Link to="/" className="flex items-center space-x-3 sm:space-x-4 group z-10">
-                        <h1 className="text-5xl sm:text-6xl text-white tracking-tight transition-opacity duration-300 group-hover:opacity-80" style={{ fontFamily: 'birthstone, serif' }}>
+                        <h1 className="text-5xl sm:text-6xl text-white  tracking-tight transition-opacity duration-300 group-hover:opacity-80" style={{ fontFamily: 'birthstone, serif' }}>
                             Razi Nurullayev
                         </h1>
 

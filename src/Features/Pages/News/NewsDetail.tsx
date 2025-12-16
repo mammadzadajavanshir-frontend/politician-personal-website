@@ -134,7 +134,6 @@ const NewsDetail = () => {
             ),
         },
     }
-    console.log('NEWS:', news)
 
 
     if (!news) {
@@ -158,7 +157,7 @@ const NewsDetail = () => {
             </div>
 
             {/* Navigation */}
-            <nav className="sticky top-0 bg-white/95 backdrop-blur-sm border-b border-gray-200 z-40">
+            <nav className="sticky top-0 bg-white/85 backdrop-blur-sm border-b border-gray-200 z-40">
                 <div className="max-w-7xl mx-auto px-6 lg:px-8 py-4 flex items-center justify-between">
                     <Link
                         to="/news"
