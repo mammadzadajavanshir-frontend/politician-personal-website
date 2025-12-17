@@ -36,7 +36,7 @@
 //     return () => observer.disconnect();
 //   }, []);
 
- 
+
 
 
 
@@ -68,12 +68,12 @@
 
 //   return (
 //     <div className="min-h-screen bg-gray-50">
-     
+
 
 //       <div className="max-w-4xl mx-auto px-5 py-10">
 //         {/* Section 1: Early Life */}
 //         <div
-          
+
 //           >
 //           <h2 className="text-3xl font-bold text-purple-600 mb-5 pb-3 border-b-4 border-purple-600">
 //             İlk Həyatı və Təhsili
@@ -87,15 +87,15 @@
 //           <p className="mb-4 text-justify leading-relaxed">
 //            1978–1988 — İmişli rayonu Xəlfəli kənd orta məktəbi
 //           </p>
-          
+
 //           <p className="mb-4 text-justify leading-relaxed">
 //             1992–1997 — Azərbaycan Dillər Universiteti (ingilis-fransız dilləri fakültəsi)
 //           </p>
-          
+
 //           <p className="mb-4 text-justify leading-relaxed">
 //             2000–2005 — Cənubi-Rusiya Humanitar İnstitutu, hüquq fakültəsi
 //           </p>
-          
+
 //           <p className=" mb-4 text-justify leading-relaxed">
 //           2004 — Kanada, Montrealdə John Abbott College-də Beynəlxalq İnsan Hüquqları üzrə təlim. 
 //           </p>
@@ -117,7 +117,7 @@
 //           <h2 className="text-3xl font-bold text-purple-600 mb-5 pb-3 border-b-4 border-purple-600">
 //             Əmək və Mədəni Fəaliyyət
 //           </h2>
-          
+
 //           <p className="mb-4 text-justify leading-relaxed">
 //          “ÇAĞ” qəzetində beynəlxalq siyasət, mədəniyyət və inkişaf mövzularında yazılar yazıb və xarici qəzetlərdən tərcümələr edib.
 //           </p>
@@ -129,7 +129,7 @@
 //           <p className="mb-4 text-justify leading-relaxed">
 //             Azərbaycan Dillər Universitetində ingilis dili üzrə mühazirələr deyib və AMEA institularında elmi işçi olub.
 //           </p>
-          
+
 //          <img className='w-full h-auto rounded-xl shadow-md' src="https://scontent.fgyd20-2.fna.fbcdn.net/v/t39.30808-6/482255275_1199068404948494_6129458724718437975_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=108&ccb=1-7&_nc_sid=833d8c&_nc_ohc=yCJZxvCTg_8Q7kNvwGNW312&_nc_oc=AdkiD5e5Xdt9kT5KsdVvGvxmTUm649z2RchIdFAI0j9C3TCH9sLUNxUH3eB6ttWQeg0&_nc_zt=23&_nc_ht=scontent.fgyd20-2.fna&_nc_gid=vkOAPjq9awkfzpRLcbSHcA&oh=00_Afks2WHTZNPJ_GjJXo7LsIgvl28-KtyT81MN31W-puLgEg&oe=69479FBA" alt="" />
 //         </div>
 
@@ -260,24 +260,23 @@ const BPage: React.FC = () => {
         {/* Biography Section */}
         <div
           ref={(el) => { sectionRefs.current[0] = el; }}
-          className={`bg-white rounded-2xl shadow-xl p-6 sm:p-8 lg:p-12 mb-6 sm:mb-8 border border-gray-100 transition-all duration-700 ${
-            visibleSections.has(0) ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
+          className={`bg-white rounded-2xl shadow-xl p-6 sm:p-8 lg:p-12 mb-6 sm:mb-8 border border-gray-100 transition-all duration-700 ${visibleSections.has(0) ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            }`}
         >
           <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 sm:mb-8 pb-3 border-b-2 border-[#0f1d3d]">
             İlk Həyatı və Təhsili
           </h2>
-          
+
           <div className="prose max-w-none">
             <p className="text-base sm:text-lg text-gray-700 leading-relaxed mb-6">
               Razi Nurullayev — <strong className="text-[#0f1d3d]">1 aprel 1971-ci</strong> ildə İmişli rayonunun Xəlfəli kəndində anadan olmuş Azərbaycan siyasətçisidir.
             </p>
 
             <div className="my-6 sm:my-8 rounded-2xl overflow-hidden shadow-2xl">
-              <img 
-                className='w-full h-64 sm:h-80 lg:h-96 object-cover' 
-                src="https://scontent.fgyd20-2.fna.fbcdn.net/v/t39.30808-6/480299955_1183110076544327_7830141918939167180_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=833d8c&_nc_ohc=liN8AC2jkj0Q7kNvwHdkInN&_nc_oc=AdnPRGer0BsLyjEgtnqAqOrjy4NsAEDcMU7EHtpDjgL8FO4lImuiTgpk8dBwMMJcgos&_nc_zt=23&_nc_ht=scontent.fgyd20-2.fna&_nc_gid=3mywx-kFsTH9c3ALVbHpag&oh=00_AfkJ0hxcW5f0R9mFJ73Xmbn6jjswvUgcsp2DaDQJz_AJ5w&oe=694766C4" 
-                alt="Razi Nurullayev" 
+              <img
+                className='w-full h-64 sm:h-80 lg:h-96 object-cover'
+                src="https://scontent.fgyd20-2.fna.fbcdn.net/v/t39.30808-6/480299955_1183110076544327_7830141918939167180_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=833d8c&_nc_ohc=liN8AC2jkj0Q7kNvwHdkInN&_nc_oc=AdnPRGer0BsLyjEgtnqAqOrjy4NsAEDcMU7EHtpDjgL8FO4lImuiTgpk8dBwMMJcgos&_nc_zt=23&_nc_ht=scontent.fgyd20-2.fna&_nc_gid=3mywx-kFsTH9c3ALVbHpag&oh=00_AfkJ0hxcW5f0R9mFJ73Xmbn6jjswvUgcsp2DaDQJz_AJ5w&oe=694766C4"
+                alt="Razi Nurullayev"
               />
             </div>
 
@@ -287,28 +286,28 @@ const BPage: React.FC = () => {
                 <div className="w-1 h-5 sm:h-6 bg-[#0f1d3d] rounded"></div>
                 Təhsil Mərhələləri
               </h3>
-              
+
               <div className="space-y-3 sm:space-y-4">
                 <div className="flex flex-col sm:flex-row gap-2 sm:gap-4">
                   <div className="flex-shrink-0 sm:w-24 font-bold text-[#0f1d3d]">1978–1988</div>
                   <div className="flex-1 text-sm sm:text-base text-gray-700">İmişli rayonu Xəlfəli kənd orta məktəbi</div>
                 </div>
-                
+
                 <div className="flex flex-col sm:flex-row gap-2 sm:gap-4">
                   <div className="flex-shrink-0 sm:w-24 font-bold text-[#0f1d3d]">1992–1997</div>
                   <div className="flex-1 text-sm sm:text-base text-gray-700">Azərbaycan Dillər Universiteti (ingilis-fransız dilləri fakültəsi)</div>
                 </div>
-                
+
                 <div className="flex flex-col sm:flex-row gap-2 sm:gap-4">
                   <div className="flex-shrink-0 sm:w-24 font-bold text-[#0f1d3d]">2000–2005</div>
                   <div className="flex-1 text-sm sm:text-base text-gray-700">Cənubi-Rusiya Humanitar İnstitutu, hüquq fakültəsi</div>
                 </div>
-                
+
                 <div className="flex flex-col sm:flex-row gap-2 sm:gap-4">
                   <div className="flex-shrink-0 sm:w-24 font-bold text-[#0f1d3d]">2004</div>
                   <div className="flex-1 text-sm sm:text-base text-gray-700">Kanada, Montrealdə John Abbott College-də Beynəlxalq İnsan Hüquqları üzrə təlim</div>
                 </div>
-                
+
                 <div className="flex flex-col sm:flex-row gap-2 sm:gap-4">
                   <div className="flex-shrink-0 sm:w-24 font-bold text-[#0f1d3d]">2009</div>
                   <div className="flex-1 text-sm sm:text-base text-gray-700">ABŞ, Kolumbiya Universiteti, Beynəlxalq və Dövlət Siyasəti Məktəbi kursu</div>
@@ -327,14 +326,13 @@ const BPage: React.FC = () => {
         {/* Professional Activity */}
         <div
           ref={(el) => { sectionRefs.current[1] = el; }}
-          className={`bg-white rounded-2xl shadow-xl p-6 sm:p-8 lg:p-12 mb-6 sm:mb-8 border border-gray-100 transition-all duration-700 delay-200 ${
-            visibleSections.has(1) ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
+          className={`bg-white rounded-2xl shadow-xl p-6 sm:p-8 lg:p-12 mb-6 sm:mb-8 border border-gray-100 transition-all duration-700 delay-200 ${visibleSections.has(1) ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            }`}
         >
           <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 sm:mb-8 pb-3 border-b-2 border-[#0f1d3d]">
             Əmək və Peşəkar Fəaliyyət
           </h2>
-          
+
           <div className="space-y-4 sm:space-y-6 text-sm sm:text-base text-gray-700 leading-relaxed">
             <div className="bg-gray-50 p-4 sm:p-6 rounded-xl border-l-4 border-[#0f1d3d]">
               <h3 className="font-bold text-base sm:text-lg text-gray-900 mb-2">Jurnalistika və Media</h3>
@@ -352,26 +350,19 @@ const BPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="my-6 sm:my-8 rounded-2xl overflow-hidden w-full h-64  sm:h-80 lg:h-96 object-cover shadow-2xl">
-            <img 
-              className='w-full h-64  sm:h-80 lg:h-96 object-cover' 
-              src="https://scontent.fgyd20-2.fna.fbcdn.net/v/t39.30808-6/482255275_1199068404948494_6129458724718437975_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=108&ccb=1-7&_nc_sid=833d8c&_nc_ohc=yCJZxvCTg_8Q7kNvwGNW312&_nc_oc=AdkiD5e5Xdt9kT5KsdVvGvxmTUm649z2RchIdFAI0j9C3TCH9sLUNxUH3eB6ttWQeg0&_nc_zt=23&_nc_ht=scontent.fgyd20-2.fna&_nc_gid=vkOAPjq9awkfzpRLcbSHcA&oh=00_Afks2WHTZNPJ_GjJXo7LsIgvl28-KtyT81MN31W-puLgEg&oe=69479FBA" 
-              alt="Razi Nurullayev fəaliyyət" 
-            />
-          </div>
+
         </div>
 
         {/* Public Activity */}
         <div
           ref={(el) => { sectionRefs.current[2] = el; }}
-          className={`bg-white rounded-2xl shadow-xl p-6 sm:p-8 lg:p-12 mb-6 sm:mb-8 border border-gray-100 transition-all duration-700 delay-300 ${
-            visibleSections.has(2) ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
+          className={`bg-white rounded-2xl shadow-xl p-6 sm:p-8 lg:p-12 mb-6 sm:mb-8 border border-gray-100 transition-all duration-700 delay-300 ${visibleSections.has(2) ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            }`}
         >
           <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 sm:mb-8 pb-3 border-b-2 border-[#0f1d3d]">
             İctimai Fəaliyyət
           </h2>
-          
+
           <div className="space-y-4 sm:space-y-6 text-sm sm:text-base lg:text-lg text-gray-700 leading-relaxed">
             <p>
               Razi Nurullayev uzun illər ərzində vətəndaş cəmiyyəti institutlarında, ictimai birliklərdə və siyasi platformalarda fəal iştirak etmişdir. O, ictimai maarifləndirmə, sosial ədalət, insan hüquqları və demokratik inkişaf mövzularında çıxışlar edib.
@@ -383,10 +374,10 @@ const BPage: React.FC = () => {
           </div>
 
           <div className="my-6 sm:my-8 rounded-2xl overflow-hidden shadow-2xl">
-            <img 
-              className='w-full h-64  sm:h-80 lg:h-96 object-cover' 
-              src="https://scontent.fgyd20-1.fna.fbcdn.net/v/t39.30808-6/483379938_1198915778297090_7434662717959581567_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=111&ccb=1-7&_nc_sid=833d8c&_nc_ohc=gD_uybTzW8IQ7kNvwH6F66q&_nc_oc=AdnOCmj4nhqOEJ8oR5Ld-oLYvvp_O1Ocl7IdIOqUwPFXsGC4hyUthQdJVlm16WSolPo&_nc_zt=23&_nc_ht=scontent.fgyd20-1.fna&_nc_gid=6MjKKHFesSKm-d9DmwFmOA&oh=00_Afk_auZgH6ZQIuTJg5MoYlxjdxaLNXxMswYlC-td-nLFsA&oe=694773F4" 
-              alt="Vətəndaşlarla görüş" 
+            <img
+              className='w-full h-64  sm:h-80 lg:h-96 object-cover'
+              src="https://scontent.fgyd20-1.fna.fbcdn.net/v/t39.30808-6/483379938_1198915778297090_7434662717959581567_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=111&ccb=1-7&_nc_sid=833d8c&_nc_ohc=gD_uybTzW8IQ7kNvwH6F66q&_nc_oc=AdnOCmj4nhqOEJ8oR5Ld-oLYvvp_O1Ocl7IdIOqUwPFXsGC4hyUthQdJVlm16WSolPo&_nc_zt=23&_nc_ht=scontent.fgyd20-1.fna&_nc_gid=6MjKKHFesSKm-d9DmwFmOA&oh=00_Afk_auZgH6ZQIuTJg5MoYlxjdxaLNXxMswYlC-td-nLFsA&oe=694773F4"
+              alt="Vətəndaşlarla görüş"
             />
           </div>
         </div>
@@ -394,14 +385,13 @@ const BPage: React.FC = () => {
         {/* Political Activity */}
         <div
           ref={(el) => { sectionRefs.current[3] = el; }}
-          className={`bg-gradient-to-br from-[#0f1d3d] to-[#1a2c5b] rounded-2xl shadow-2xl p-6 sm:p-8 lg:p-12 mb-6 sm:mb-8 text-white transition-all duration-700 delay-400 ${
-            visibleSections.has(3) ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
+          className={`bg-gradient-to-br from-[#0f1d3d] to-[#1a2c5b] rounded-2xl shadow-2xl p-6 sm:p-8 lg:p-12 mb-6 sm:mb-8 text-white transition-all duration-700 delay-400 ${visibleSections.has(3) ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            }`}
         >
           <h2 className="text-2xl sm:text-3xl font-bold mb-6 sm:mb-8 pb-3 border-b-2 border-white/20">
             Siyasi Fəaliyyət
           </h2>
-          
+
           <div className="space-y-4 sm:space-y-6 text-sm sm:text-base lg:text-lg leading-relaxed text-blue-50">
             <p>
               Razi Nurullayev Azərbaycan siyasətində müxalifət fəaliyyəti ilə tanınmışdır. O, uzun müddət <strong className="text-white">Azərbaycan Xalq Cəbhəsi Partiyasında</strong> rəhbər vəzifələrdə çalışmış, xarici əlaqələr üzrə sədr müavini olmuşdur.
@@ -429,10 +419,10 @@ const BPage: React.FC = () => {
           </div>
 
           <div className="mt-6 sm:mt-8 rounded-xl overflow-hidden shadow-2xl">
-            <img 
-              className='w-full h-64  sm:h-80 lg:h-96 object-cover' 
-              src="https://scontent.fgyd20-2.fna.fbcdn.net/v/t39.30808-6/482239102_1197762651745736_6242046070022565497_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=a5f93a&_nc_ohc=yIqDmiktMXAQ7kNvwFqfNC6&_nc_oc=AdmvtyjhHwzrKA8S7Vby6LLwV8JUtl2hX-eGHzqscqUfspgXkfGqNI1TO3JWZRyV1xs&_nc_zt=23&_nc_ht=scontent.fgyd20-2.fna&_nc_gid=gDJs-UnJFcXLOniEqJt8Qw&oh=00_AfkoCMVmsiXhCGySox2pPMqFsyHmTVTPX_vrccOjEXPAHQ&oe=69477636" 
-              alt="Milli Məclis" 
+            <img
+              className='w-full h-64  sm:h-80 lg:h-96 object-cover'
+              src="https://scontent.fgyd20-2.fna.fbcdn.net/v/t39.30808-6/482239102_1197762651745736_6242046070022565497_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=a5f93a&_nc_ohc=yIqDmiktMXAQ7kNvwFqfNC6&_nc_oc=AdmvtyjhHwzrKA8S7Vby6LLwV8JUtl2hX-eGHzqscqUfspgXkfGqNI1TO3JWZRyV1xs&_nc_zt=23&_nc_ht=scontent.fgyd20-2.fna&_nc_gid=gDJs-UnJFcXLOniEqJt8Qw&oh=00_AfkoCMVmsiXhCGySox2pPMqFsyHmTVTPX_vrccOjEXPAHQ&oe=69477636"
+              alt="Milli Məclis"
             />
           </div>
         </div>
@@ -440,14 +430,13 @@ const BPage: React.FC = () => {
         {/* Awards */}
         <div
           ref={(el) => { sectionRefs.current[4] = el; }}
-          className={`bg-white rounded-2xl shadow-xl p-6 sm:p-8 lg:p-12 mb-6 sm:mb-8 border border-gray-100 transition-all duration-700 delay-500 ${
-            visibleSections.has(4) ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
+          className={`bg-white rounded-2xl shadow-xl p-6 sm:p-8 lg:p-12 mb-6 sm:mb-8 border border-gray-100 transition-all duration-700 delay-500 ${visibleSections.has(4) ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            }`}
         >
           <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 sm:mb-8 pb-3 border-b-2 border-[#0f1d3d]">
             Mükafatlar və Təltiflər
           </h2>
-          
+
           <div className="bg-gradient-to-r from-blue-50 to-gray-50 rounded-xl p-4 sm:p-6 lg:p-8 border-l-4 border-[#0f1d3d]">
             <p className="text-sm sm:text-base lg:text-lg text-gray-700 leading-relaxed">
               Razi Nurullayev Azərbaycan Respublikasında ictimai-siyasi fəaliyyətinə görə <strong className="text-[#0f1d3d]">"Heydər Əliyevin 100 illiyi (1923–2023)"</strong> yubiley medalı ilə təltif edilmişdir.
@@ -455,10 +444,10 @@ const BPage: React.FC = () => {
           </div>
 
           <div className="mt-6 sm:mt-8 rounded-2xl overflow-hidden shadow-2xl">
-            <img 
-              className='w-full h-64  sm:h-80 lg:h-96 object-cover' 
-              src="https://scontent.fgyd20-2.fna.fbcdn.net/v/t39.30808-6/482202814_1195408741981127_321571039919032316_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=833d8c&_nc_ohc=s6es65yN9GcQ7kNvwEt-6Yl&_nc_oc=Admusygw-7bKhrgNWNj-OKZX5fqayLq0mhP0FP7RcpO7bykqS2OJonLN57YxwBY4T7o&_nc_zt=23&_nc_ht=scontent.fgyd20-2.fna&_nc_gid=r4ek0SY64lvKOf0SodDgOQ&oh=00_AfmjHrhqmkaGX-46nmOqllgdvC6P3KitMnV5V5p-kTeegw&oe=694776C5" 
-              alt="Mükafat mərasimi" 
+            <img
+              className='w-full h-64  sm:h-80 lg:h-96 object-cover'
+              src="https://scontent.fgyd20-2.fna.fbcdn.net/v/t39.30808-6/482202814_1195408741981127_321571039919032316_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=833d8c&_nc_ohc=s6es65yN9GcQ7kNvwEt-6Yl&_nc_oc=Admusygw-7bKhrgNWNj-OKZX5fqayLq0mhP0FP7RcpO7bykqS2OJonLN57YxwBY4T7o&_nc_zt=23&_nc_ht=scontent.fgyd20-2.fna&_nc_gid=r4ek0SY64lvKOf0SodDgOQ&oh=00_AfmjHrhqmkaGX-46nmOqllgdvC6P3KitMnV5V5p-kTeegw&oe=694776C5"
+              alt="Mükafat mərasimi"
             />
           </div>
         </div>
@@ -466,14 +455,13 @@ const BPage: React.FC = () => {
         {/* Family */}
         <div
           ref={(el) => { sectionRefs.current[5] = el; }}
-          className={`bg-white rounded-2xl shadow-xl p-6 sm:p-8 lg:p-12 mb-6 sm:mb-8 border border-gray-100 transition-all duration-700 delay-600 ${
-            visibleSections.has(5) ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
+          className={`bg-white rounded-2xl shadow-xl p-6 sm:p-8 lg:p-12 mb-6 sm:mb-8 border border-gray-100 transition-all duration-700 delay-600 ${visibleSections.has(5) ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            }`}
         >
           <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 sm:mb-8 pb-3 border-b-2 border-[#0f1d3d]">
             Ailə
           </h2>
-          
+
           <div className="text-sm sm:text-base lg:text-lg text-gray-700 leading-relaxed">
             <p>
               Razi Nurullayev ailəlidir və iki övladı var. Şəxsi həyatını ictimai fəaliyyətdən kənarda saxlamağa üstünlük verir.
