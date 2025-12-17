@@ -13,4 +13,10 @@ export default defineConfig({
     }),
     tailwindcss(),
   ],
+  server: {
+    open: true,
+  },
+  build: {
+    outDir: "dist",
+  }
 })

@@ -1,222 +1,230 @@
-import { useEffect, useState } from 'react'
-import { client } from '../../../lib/sanity'
-import { Link } from 'react-router'
-import imageUrlBuilder from '@sanity/image-url'
+import { useEffect, useState } from 'react';
+import { client, urlFor } from '../../../lib/sanity';
+import { Link, useSearchParams } from 'react-router'; // Changed import
+import { Search, ArrowUpRight } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import type { Variants } from 'framer-motion';
 
-const builder = imageUrlBuilder(client)
-const urlFor = (source: any) => builder.image(source)
-
+// --- Constants & Helpers ---
 const query = `
   *[_type == "news"] | order(publishedAt desc) {
-    _id,
-    title,
-    slug,
-    publishedAt,
-    mainImage,
-    author,
-    tags
+    _id, title, slug, publishedAt, excerpt, mainImage, tags
   }
-`
+`;
+
+const normalize = (text: string) => text.toLowerCase().replace(/ə/g, 'e').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ğ/g, 'g').replace(/ç/g, 'c').replace(/ş/g, 's');
+
+// --- Animation Variants ---
+const containerVariants: Variants = {
+    hidden: { opacity: 0 },
+    show: {
+        opacity: 1,
+        transition: {
+            staggerChildren: 0.1,
+            delayChildren: 0.1,
+        }
+    }
+};
+
+const cardVariants: Variants = {
+    hidden: { opacity: 0, y: 20 },
+    show: {
+        opacity: 1,
+        y: 0,
+        transition: {
+            duration: 0.6,
+            ease: [0.25, 0.4, 0.25, 1] as const
+        }
+    },
+    exit: { opacity: 0, scale: 0.95, transition: { duration: 0.2 } }
+};
 
 const NewsPage = () => {
-    const [news, setNews] = useState<any[]>([])
-    const [loading, setLoading] = useState(true)
+    const [news, setNews] = useState<any[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [isSearchFocused, setIsSearchFocused] = useState(false);
+
+    // Use URL Search Params instead of local state
+    const [searchParams, setSearchParams] = useSearchParams();
+
+    // Get values directly from URL
+    const activeTag = searchParams.get('tag');
+    const searchValue = searchParams.get('q') || '';
 
     useEffect(() => {
         client.fetch(query).then(data => {
-            setNews(data)
-            setLoading(false)
-        })
-    }, [])
+            setNews(data);
+            setLoading(false);
+        });
+    }, []);
 
-    if (loading) {
-        return (
-            <div className="min-h-screen bg-white flex items-center justify-center">
-                <div className="relative">
-                    <div className="w-16 h-16 border-4 border-white/10 border-t-white rounded-full animate-spin"></div>
-                </div>
-            </div>
-        )
-    }
+    // Helper to update URL params
+    const handleTagClick = (tag: string | null) => {
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            if (tag) {
+                newParams.set('tag', tag);
+            } else {
+                newParams.delete('tag');
+            }
+            return newParams;
+        });
+    };
 
-    const featuredNews = news[0]
-    const regularNews = news.slice(1)
+    const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const value = e.target.value;
+        setSearchParams(prev => {
+            const newParams = new URLSearchParams(prev);
+            if (value) {
+                newParams.set('q', value);
+            } else {
+                newParams.delete('q');
+            }
+            return newParams;
+        });
+    };
+
+    const allTags = Array.from(new Set(news.flatMap(item => item.tags || [])));
+
+    const filteredNews = news.filter(item => {
+        const text = normalize(searchValue);
+        const matchesSearch = normalize(item.title || '').includes(text) || normalize(item.excerpt || '').includes(text);
+        const matchesTag = activeTag ? (item.tags || []).includes(activeTag) : true;
+        return matchesSearch && matchesTag;
+    });
 
     return (
-        <div className="min-h-screen bg-white">
-            <style>{`
-                @keyframes slideIn {
-                    from {
-                        opacity: 0;
-                        transform: translateY(40px);
-                    }
-                    to {
-                        opacity: 1;
-                        transform: translateY(0);
-                    }
-                }
+        <div className="min-h-screen bg-[#F9F8F4] text-[#1A1A1A] selection:bg-[#1A1A1A] selection:text-[#F9F8F4]">
 
-                @keyframes reveal {
-                    from {
-                        opacity: 0;
-                        clip-path: inset(0 100% 0 0);
-                    }
-                    to {
-                        opacity: 1;
-                        clip-path: inset(0 0 0 0);
-                    }
-                }
+            {/* --- HEADER --- */}
+            <header className="relative pt-24 pb-16 px-6 md:px-12 lg:px-24 border-b border-[#E5E2D9]">
+                <div className="max-w-[1400px] mx-auto">
+                    <motion.div
+                        initial={{ opacity: 0, y: -20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8, ease: "easeOut" }}
+                    >
+                        <h5 className="text-[#595959] uppercase tracking-[0.2em] text-xs font-bold mb-4">Jurnal</h5>
+                        <h1 className="text-6xl md:text-8xl font-serif tracking-tighter leading-none mb-12 text-[#1A1A1A]">
+                            News<span className="text-[#A89F8A]">.</span>
+                        </h1>
+                    </motion.div>
 
-                .slide-in {
-                    animation: slideIn 0.8s ease-out forwards;
-                }
-
-                .reveal {
-                    animation: reveal 1s ease-out forwards;
-                }
-
-                .news-card {
-                    position: relative;
-                    overflow: hidden;
-                }
-
-                .news-card::before {
-                    content: '';
-                    position: absolute;
-                    top: 0;
-                    left: -100%;
-                    width: 100%;
-                    height: 100%;
-                    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
-                    transition: left 0.5s;
-                }
-
-                .news-card:hover::before {
-                    left: 100%;
-                }
-
-                .image-zoom {
-                    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-                }
-
-                .news-card:hover .image-zoom {
-                    transform: scale(1.05);
-                }
-
-                .text-shadow-glow {
-                    text-shadow: 0 0 40px rgba(255,255,255,0.3);
-                }
-            `}</style>
-
-            {/* Minimalist Header */}
-            <div className="border-b border-white/10">
-                <div className="max-w-7xl mx-auto px-6 py-8">
-                    <div className="flex items-center justify-between">
-                        <div>
-                            <p className="text-white/40 text-sm uppercase tracking-[0.3em] mb-2">Aktual</p>
-                            <h1 className="text-white text-4xl font-light tracking-tight">Xəbərlər</h1>
+                    <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+                        {/* Tags */}
+                        <div className="flex flex-wrap gap-x-8 gap-y-3">
+                            <button
+                                onClick={() => handleTagClick(null)}
+                                className={`text-sm uppercase tracking-widest transition-all relative ${!activeTag ? 'text-[#1A1A1A] font-bold' : 'text-[#999999] hover:text-[#595959]'}`}
+                            >
+                                All
+                                {!activeTag && <motion.div layoutId="underline" className="absolute -bottom-2 left-0 right-0 h-[2px] bg-[#1A1A1A]" />}
+                            </button>
+                            {allTags.map(tag => (
+                                <button
+                                    key={tag}
+                                    onClick={() => handleTagClick(tag)}
+                                    className={`text-sm uppercase tracking-widest transition-all relative ${activeTag === tag ? 'text-[#1A1A1A] font-bold' : 'text-[#999999] hover:text-[#595959]'}`}
+                                >
+                                    #{tag}
+                                    {activeTag === tag && <motion.div layoutId="underline" className="absolute -bottom-2 left-0 right-0 h-[2px] bg-[#1A1A1A]" />}
+                                </button>
+                            ))}
                         </div>
-                        <div className="hidden md:block text-right">
-                            <p className="text-white/60 text-sm">{news.length} xəbər</p>
+
+                        {/* Search */}
+                        <div className={`relative w-full lg:w-[400px] transition-all duration-500 border-b-2 ${isSearchFocused ? 'border-[#1A1A1A]' : 'border-[#E5E2D9]'}`}>
+                            <input
+                                type="text"
+                                placeholder="Search..."
+                                value={searchValue}
+                                onFocus={() => setIsSearchFocused(true)}
+                                onBlur={() => setIsSearchFocused(false)}
+                                onChange={handleSearchChange}
+                                className="w-full py-2 pl-1 bg-transparent text-xl font-serif placeholder:text-[#999999] placeholder:font-sans focus:outline-none"
+                            />
+                            <Search className={`absolute right-0 top-1/2 -translate-y-1/2 w-6 h-6 transition-colors duration-500 ${isSearchFocused ? 'text-[#1A1A1A]' : 'text-[#999999]'}`} />
                         </div>
                     </div>
                 </div>
-            </div>
+            </header>
 
-            <div className="max-w-7xl mx-auto px-6 py-12">
-                {/* Featured Article */}
-                {featuredNews && (
-                    <Link
-                        to={`/news/${featuredNews.slug.current}`}
-                        className="block mb-20 group"
-                    >
-                        <div className="relative h-[70vh] overflow-hidden rounded-none news-card">
-                            {featuredNews.mainImage ? (
-                                <>
-                                    <img
-                                        src={urlFor(featuredNews.mainImage).width(1600).height(1000).url()}
-                                        alt={featuredNews.title}
-                                        className="w-full h-full object-cover image-zoom brightness-75"
-                                    />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
-                                </>
-                            ) : (
-                                <div className="w-full h-full bg-gradient-to-br from-zinc-900 to-black"></div>
-                            )}
-
-                            <div className="absolute bottom-0 left-0 right-0 p-12">
-                                <span className="inline-block px-4 py-1 bg-white text-black text-xs font-medium uppercase tracking-widest mb-6">
-                                    Əsas xəbər
-                                </span>
-                                <h2 className="text-white text-5xl md:text-6xl font-light leading-tight mb-6 text-shadow-glow group-hover:tracking-wide transition-all duration-500">
-                                    {featuredNews.title}
-                                </h2>
-                                <p className="text-white/80 text-lg">
-                                    {new Date(featuredNews.publishedAt).toLocaleDateString('az-AZ', {
-                                        year: 'numeric',
-                                        month: 'long',
-                                        day: 'numeric'
-                                    })}
-                                </p>
-                            </div>
-                        </div>
-                    </Link>
-                )}
-
-                {/* News Grid */}
-                {regularNews.length > 0 && (
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-1 bg-white/5">
-                        {regularNews.map((item, index) => (
-                            <Link
-                                key={item._id}
-                                to={`/news/${item.slug.current}`}
-                                className="group news-card bg-black border-r border-b border-white/10 last:border-r-0"
-                            >
-                                <div className="aspect-[4/5] relative overflow-hidden">
-                                    {item.mainImage ? (
-                                        <img
-                                            src={urlFor(item.mainImage).width(600).height(750).url()}
-                                            alt={item.title}
-                                            className="w-full h-full object-cover image-zoom brightness-90"
-                                        />
-                                    ) : (
-                                        <div className="w-full h-full bg-gradient-to-br from-zinc-900 to-black"></div>
-                                    )}
-                                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-300"></div>
-
-                                    <div className="absolute bottom-0 left-0 right-0 p-6">
-                                        <p className="text-white/50 text-xs uppercase tracking-wider mb-3">
-                                            {new Date(item.publishedAt).toLocaleDateString('az-AZ', {
-                                                day: 'numeric',
-                                                month: 'short',
-                                                year: 'numeric'
-                                            })}
-                                        </p>
-                                        <h3 className="text-white text-xl font-light leading-snug group-hover:text-white/90 transition-colors duration-300">
-                                            {item.title}
-                                        </h3>
-
-                                        <div className="mt-4 flex items-center gap-2 text-white/70 text-sm group-hover:gap-3 transition-all duration-300">
-                                            <span className="uppercase tracking-widest">Oxu</span>
-                                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                                            </svg>
-                                        </div>
-                                    </div>
+            {/* --- GRID --- */}
+            <main className="px-6 md:px-12 lg:px-24 py-20">
+                <div className="max-w-[1400px] mx-auto">
+                    {loading ? (
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
+                            {Array.from({ length: 6 }).map((_, i) => (
+                                <div key={i} className="animate-pulse">
+                                    <div className="bg-[#E5E2D9] aspect-[4/3] w-full mb-6"></div>
+                                    <div className="h-4 bg-[#E5E2D9] w-1/4 mb-4"></div>
+                                    <div className="h-8 bg-[#E5E2D9] w-3/4 mb-2"></div>
                                 </div>
-                            </Link>
-                        ))}
-                    </div>
-                )}
+                            ))}
+                        </div>
+                    ) : (
+                        <motion.div
+                            layout
+                            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-20"
+                        >
+                            <AnimatePresence mode='popLayout'>
+                                {filteredNews.map(item => (
+                                    <motion.div
+                                        layout
+                                        key={item._id}
+                                        variants={cardVariants}
+                                        initial="hidden"
+                                        animate="show"
+                                        exit="exit"
+                                    >
+                                        <Link to={`/news/${item.slug.current}`} className="group block h-full">
+                                            <div className="relative aspect-[4/3] overflow-hidden bg-[#E5E2D9] mb-8 border-b border-[#1A1A1A]/10 group-hover:border-[#1A1A1A] transition-colors duration-500">
+                                                {item.mainImage && (
+                                                    <img
+                                                        src={urlFor(item.mainImage).width(800).height(600).url()}
+                                                        alt={item.title}
+                                                        className="absolute inset-0 w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000 ease-[cubic-bezier(0.25,0.4,0.25,1)]"
+                                                    />
+                                                )}
+                                                <div className="absolute inset-0 border-2 border-transparent group-hover:border-[#1A1A1A] transition-colors duration-500 z-10 pointer-events-none"></div>
+                                            </div>
 
-                {news.length === 0 && (
-                    <div className="text-center py-32">
-                        <p className="text-white/40 text-sm uppercase tracking-[0.3em]">Xəbər yoxdur</p>
-                    </div>
-                )}
-            </div>
+                                            <div className="flex flex-col">
+                                                <div className="flex justify-between items-center mb-4 text-xs uppercase tracking-[0.15em] text-[#595959] font-medium">
+                                                    <span>{new Date(item.publishedAt).toLocaleDateString('az-AZ')}</span>
+                                                    {item.tags?.[0] && <span className='text-[#A89F8A]'>#{item.tags[0]}</span>}
+                                                </div>
+                                                <h2 className="text-3xl font-serif leading-snug mb-4 group-hover:underline decoration-2 underline-offset-4 transition-all">
+                                                    {item.title}
+                                                </h2>
+                                                {item.excerpt && (
+                                                    <p className="text-[#595959] leading-relaxed line-clamp-3 font-sans mb-6">
+                                                        {item.excerpt}
+                                                    </p>
+                                                )}
+                                                <div className="mt-auto flex items-center gap-2 text-sm uppercase tracking-widest font-bold group-hover:gap-4 transition-all duration-300">
+                                                    Oxu <ArrowUpRight className="w-4 h-4" />
+                                                </div>
+                                            </div>
+                                        </Link>
+                                    </motion.div>
+                                ))}
+                            </AnimatePresence>
+                        </motion.div>
+                    )}
+
+                    {!loading && filteredNews.length === 0 && (
+                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="py-32 text-center border-y border-[#E5E2D9]">
+                            <h3 className="text-2xl font-serif text-[#595959]">Nəticə tapılmadı.</h3>
+                            <button onClick={() => setSearchParams({})} className="mt-4 text-[#1A1A1A] underline underline-offset-4 hover:text-[#A89F8A] transition-colors">
+                                Filtrləri təmizlə
+                            </button>
+                        </motion.div>
+                    )}
+                </div>
+            </main>
         </div>
-    )
-}
+    );
+};
 
-export default NewsPage
+export default NewsPage;

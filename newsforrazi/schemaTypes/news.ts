@@ -49,6 +49,7 @@ export const news = defineType({
         defineField({
             name: 'tags',
             title: 'Tag-lər',
+            description: 'Xəbərlər üçün etiketlər əlavə edərkən enter ilə ayırın.',
             type: 'array',
             of: [{ type: 'string' }],
             options: { layout: 'tags' },

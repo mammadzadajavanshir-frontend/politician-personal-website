@@ -7,9 +7,9 @@ import ContactForm from "../../Sections/ContactSections/ContactForm"
 const ContactPage = () => {
     return (
         <div className="font-bold ">
-            <ContactBanner />
+
             <ContactForm />
-             
+
         </div>
     )
 }
