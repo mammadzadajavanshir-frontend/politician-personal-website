@@ -1,9 +1,22 @@
-
-import React from 'react';
+import React, { useMemo } from 'react';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import BPage from '../Biography/BPage';
 
+// Import the image directly to avoid broken links in production
+// Adjust path "../../assets/..." based on your folder structure
+import bannerPhoto from '../../../assets/bannerphoto.png';
+
 const BiographyPage: React.FC = () => {
+  const { t } = useTranslation();
+
+  // Define stats inside component to access 't'
+  const stats = useMemo(() => [
+    { number: "15+", label: t('biography_page.stats.experience') },
+    { number: "50+", label: t('biography_page.stats.projects') },
+    { number: "1M+", label: t('biography_page.stats.impact') }
+  ], [t]);
+
   return (
     <div className="min-h-screen bg-white">
       <style>{`
@@ -60,38 +73,34 @@ const BiographyPage: React.FC = () => {
                   <img
                     className="h-8 w-8"
                     src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Emblem_of_Azerbaijan.svg"
-                    alt="Azerbaijan"
+                    alt={t('biography_page.alt_flag')}
                   />
-                  <span className="text-sm text-white/90">Azərbaycana Şərəflə Xidmət</span>
+                  <span className="text-sm text-white/90">{t('biography_page.tagline')}</span>
                 </motion.div>
 
                 <h1 className="text-5xl lg:text-7xl font-bold text-white">
-                  Razi Nurullayev
+                  {t('biography_page.name')}
                 </h1>
               </div>
 
               <div className="flex flex-wrap gap-3">
                 <div className="px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-sm border border-white/20">
-                  Milli Məclis Deputatı
+                  {t('biography_page.roles.mp')}
                 </div>
                 <div className="px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-sm border border-white/20">
-                  Milli Cəbhə Partiyası Sədri
+                  {t('biography_page.roles.chairman')}
                 </div>
               </div>
 
               <div className="pl-6 py-4 border-l-4 border-[#EF3340] bg-white/5 backdrop-blur-sm rounded-r-xl">
                 <p className="text-lg italic text-white/90 leading-relaxed">
-                  "Rəhbərlik sadəcə idarə etmək deyil, xalqa xidmət etmək və dürüstlüklə çalışmaqdır."
+                  {t('biography_page.quote')}
                 </p>
               </div>
 
               {/* Stats */}
               <div className="grid grid-cols-3 gap-4 pt-4">
-                {[
-                  { number: "15+", label: "İllık Təcrübə" },
-                  { number: "50+", label: "Layihələr" },
-                  { number: "1M+", label: "Təsir" }
-                ].map((stat, index) => (
+                {stats.map((stat, index) => (
                   <motion.div
                     key={index}
                     className="text-center p-4 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10"
@@ -115,12 +124,12 @@ const BiographyPage: React.FC = () => {
             >
               <div className="relative max-w-md mx-auto lg:max-w-none">
                 {/* Glow effect */}
-                <div className=" inset-0 bg-gradient-to-br from-[#00B5E2]/20 via-[#EF3340]/20 to-[#00A94F]/20 rounded-2xl blur-2xl" />
+                <div className="absolute inset-0 bg-gradient-to-br from-[#00B5E2]/20 via-[#EF3340]/20 to-[#00A94F]/20 rounded-2xl blur-2xl" />
 
                 <div className="relative overflow-hidden rounded-2xl shadow-2xl border-2 border-white/10">
                   <img
-                    src="src/assets/bannerphoto.png"
-                    alt="Razi Nurullayev"
+                    src={bannerPhoto} // Using imported image
+                    alt={t('biography_page.alt_portrait')}
                     className="w-full h-[500px] object-cover object-center scale-x-[-1]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
@@ -149,7 +158,6 @@ const BiographyPage: React.FC = () => {
         </section>
       </section>
     </div>
-
   );
 };
 

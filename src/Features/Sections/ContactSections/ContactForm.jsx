@@ -1,17 +1,20 @@
-
-import React, { useState, useRef } from 'react';
+import { useState, useRef } from 'react';
 import emailjs from '@emailjs/browser';
+import { useTranslation } from 'react-i18next';
 import { FaRegUser } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
 import { TbMessageCircleFilled } from "react-icons/tb";
 
 
-const SERVICE_ID = 'service_gl96cg6'; 
-const TEMPLATE_ID = 'template_2y7qdii'; 
+import mapImage from '../../../assets/imislimap.png'; // --- FIX 1: Correct the import path ---
+
+const SERVICE_ID = 'service_gl96cg6';
+const TEMPLATE_ID = 'template_2y7qdii';
 const PUBLIC_KEY = '_i0W0jBjvRHh2NKqo';
 
 export default function ContactForm() {
-  const form = useRef();
+  const { t } = useTranslation();
+  const form = useRef(null);
   const [statusMessage, setStatusMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
@@ -20,46 +23,50 @@ export default function ContactForm() {
     setStatusMessage('');
     setIsLoading(true);
 
-  
-    emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, form.current, PUBLIC_KEY)
-      .then((result) => {
-        console.log(result.text, 'Сообщение успешно отправлено!');
-        setStatusMessage('✅ Your message has been sent successfully.');
-        form.current.reset();
-      })
-      .catch((error) => {
-        console.error('Ошибка отправки:', error.text);
-        setStatusMessage(`❌ Error: ${error.text}. Please try again.`);
-      })
-      .finally(() => {
-        setIsLoading(false);
-      });
+    if (form.current) {
+      emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, form.current, PUBLIC_KEY)
+        .then((result) => {
+          console.log(result.text, 'Message Sent');
+          setStatusMessage(t('contact.form.success'));
+          if (form.current) form.current.reset();
+        })
+        .catch((error) => {
+          console.error('Error:', error.text);
+          setStatusMessage(t('contact.form.error', { message: error.text }));
+        })
+        .finally(() => {
+          setIsLoading(false);
+        });
+    }
   };
 
   return (
     <div className="bg-white py-20 px-4">
       <div className="max-w-7xl mx-auto">
-    
+
         <div className="text-center mb-16">
-          <h2 className="text-4xl font-light text-gray-900 mb-3 opacity-0 animate-fadeInUp">Contact Us</h2>
+          <h2 className="text-4xl font-light text-gray-900 mb-3 opacity-0 animate-fadeInUp">
+            {t('contact.title')}
+          </h2>
           <div className="w-16 h-0.5 bg-gray-800 mx-auto opacity-0 animate-fadeInUp animation-delay-200"></div>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-16 items-start">
-  
+
           <div className="space-y-8 opacity-0 animate-fadeInUp animation-delay-300">
             <div className="bg-gray-100 rounded-sm overflow-hidden border border-gray-200">
               <div className="w-full h-96">
-                <img 
-                  className='w-full h-full object-cover' 
-                  src='../src/assets/imislimap.png' 
-                  alt="Location map" 
+                {/* --- FIX 2: Use the imported variable here --- */}
+                <img
+                  className='w-full h-full object-cover'
+                  src={mapImage}
+                  alt="Location map"
                 />
               </div>
             </div>
 
-
             <div className="space-y-4">
+              {/* Phone */}
               <div className="flex items-start gap-4 py-3 border-b border-gray-200">
                 <div className="text-gray-700 mt-0.5">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -67,11 +74,14 @@ export default function ContactForm() {
                   </svg>
                 </div>
                 <div>
-                  <h4 className="text-sm font-semibold text-gray-900 mb-1 uppercase tracking-wide">Phone</h4>
+                  <h4 className="text-sm font-semibold text-gray-900 mb-1 uppercase tracking-wide">
+                    {t('contact.info.phone')}
+                  </h4>
                   <p className="text-gray-600 text-sm">+99450 247-87-77</p>
                 </div>
               </div>
 
+              {/* Email */}
               <div className="flex items-start gap-4 py-3 border-b border-gray-200">
                 <div className="text-gray-700 mt-0.5">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -79,11 +89,14 @@ export default function ContactForm() {
                   </svg>
                 </div>
                 <div>
-                  <h4 className="text-sm font-semibold text-gray-900 mb-1 uppercase tracking-wide">Email</h4>
+                  <h4 className="text-sm font-semibold text-gray-900 mb-1 uppercase tracking-wide">
+                    {t('contact.info.email')}
+                  </h4>
                   <p className="text-gray-600 text-sm">81sayli_sd@meclis.gov.az</p>
                 </div>
               </div>
 
+              {/* Office Address */}
               <div className="flex items-start gap-4 py-3 border-b border-gray-200">
                 <div className="text-gray-700 mt-0.5">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -92,12 +105,16 @@ export default function ContactForm() {
                   </svg>
                 </div>
                 <div>
-                  <h4 className="text-sm font-semibold text-gray-900 mb-1 uppercase tracking-wide">Office</h4>
-                  <p className="text-gray-600 text-sm">Azərbaycan Respublikası, Bakı, AZ 1152, <br />
-Parlament prospekti, 1, Milli Məclis</p>
+                  <h4 className="text-sm font-semibold text-gray-900 mb-1 uppercase tracking-wide">
+                    {t('contact.info.office')}
+                  </h4>
+                  <p className="text-gray-600 text-sm">
+                    {t('contact.info.office_address')}
+                  </p>
                 </div>
               </div>
 
+              {/* Business Hours */}
               <div className="flex items-start gap-4 py-3 border-b border-gray-200">
                 <div className="text-gray-700 mt-0.5">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -105,17 +122,23 @@ Parlament prospekti, 1, Milli Məclis</p>
                   </svg>
                 </div>
                 <div>
-                  <h4 className="text-sm font-semibold text-gray-900 mb-1 uppercase tracking-wide">Business Hours</h4>
-                  <p className="text-gray-600 text-sm">Mon - Fri: 9:00 AM - 6:00 PM<br/>Sat: 10:00 AM - 4:00 PM</p>
+                  <h4 className="text-sm font-semibold text-gray-900 mb-1 uppercase tracking-wide">
+                    {t('contact.info.hours')}
+                  </h4>
+                  <p
+                    className="text-gray-600 text-sm"
+                    dangerouslySetInnerHTML={{ __html: t('contact.info.hours_value') }}
+                  ></p>
                 </div>
               </div>
             </div>
           </div>
 
-         
           <div className="opacity-0 animate-fadeInUp animation-delay-400">
             <div className="bg-gray-50 border border-gray-200 p-8 relative">
-              <h3 className="text-2xl font-light text-gray-900 mb-8">Send a Message</h3>
+              <h3 className="text-2xl font-light text-gray-900 mb-8">
+                {t('contact.form.title')}
+              </h3>
 
               <form ref={form} onSubmit={sendEmail} className="space-y-6">
                 <div className="relative">
@@ -125,7 +148,7 @@ Parlament prospekti, 1, Milli Məclis</p>
                   <input
                     type="text"
                     name="name"
-                    placeholder="Full Name"
+                    placeholder={t('contact.form.name_placeholder')}
                     className="w-full pl-10 pr-4 py-3 bg-white border border-gray-300 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-gray-900 transition-colors"
                     required
                   />
@@ -138,7 +161,7 @@ Parlament prospekti, 1, Milli Məclis</p>
                   <input
                     type="email"
                     name="email"
-                    placeholder="Email Address"
+                    placeholder={t('contact.form.email_placeholder')}
                     className="w-full pl-10 pr-4 py-3 bg-white border border-gray-300 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-gray-900 transition-colors"
                     required
                   />
@@ -151,7 +174,7 @@ Parlament prospekti, 1, Milli Məclis</p>
                   <textarea
                     rows="6"
                     name="message"
-                    placeholder="Your Message"
+                    placeholder={t('contact.form.message_placeholder')}
                     className="w-full pl-10 pr-4 py-3 bg-white border border-gray-300 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-gray-900 transition-colors resize-none"
                     required
                   ></textarea>
@@ -162,10 +185,9 @@ Parlament prospekti, 1, Milli Məclis</p>
                   disabled={isLoading}
                   className="w-full bg-gray-900 text-white font-normal py-3 px-6 hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  {isLoading ? 'Sending...' : 'Submit'}
+                  {isLoading ? t('contact.form.sending') : t('contact.form.submit')}
                 </button>
               </form>
-
 
               <span className="absolute -bottom-8 -right-8 z-[-1] opacity-30 pointer-events-none">
                 <svg width="107" height="134" viewBox="0 0 107 134" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -181,13 +203,11 @@ Parlament prospekti, 1, Milli Məclis</p>
               </span>
             </div>
 
-            {/* Status Message */}
             {statusMessage && (
-              <div className={`mt-4 p-4 text-sm border ${
-                statusMessage.startsWith('✅') 
-                  ? 'bg-green-50 text-green-800 border-green-200' 
-                  : 'bg-red-50 text-red-800 border-red-200'
-              }`}>
+              <div className={`mt-4 p-4 text-sm border ${statusMessage.startsWith('✅')
+                ? 'bg-green-50 text-green-800 border-green-200'
+                : 'bg-red-50 text-red-800 border-red-200'
+                }`}>
                 {statusMessage}
               </div>
             )}
@@ -195,34 +215,13 @@ Parlament prospekti, 1, Milli Məclis</p>
         </div>
       </div>
 
-      <style jsx>{`
-        @keyframes fadeInUp {
-          from {
-            opacity: 0;
-            transform: translateY(30px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-        
-        .animate-fadeInUp {
-          animation: fadeInUp 0.8s ease-out forwards;
-        }
-        
-        .animation-delay-200 {
-          animation-delay: 0.2s;
-        }
-        
-        .animation-delay-300 {
-          animation-delay: 0.3s;
-        }
-        
-        .animation-delay-400 {
-          animation-delay: 0.4s;
-        }
-      `}</style>
+      <style>{`
+                @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+                .animate-fadeInUp { animation: fadeInUp 0.8s ease-out forwards; }
+                .animation-delay-200 { animation-delay: 0.2s; }
+                .animation-delay-300 { animation-delay: 0.3s; }
+                .animation-delay-400 { animation-delay: 0.4s; }
+            `}</style>
     </div>
   );
 }

@@ -1,52 +1,55 @@
-import { useState, useEffect, useRef } from "react"
+import { useState, useEffect, useRef, useMemo } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, EffectCoverflow } from "swiper/modules";
 import { motion } from "framer-motion";
 import "swiper/swiper-bundle.css";
+import { useTranslation } from "react-i18next"; // Import hook
 
 const CareerPage = () => {
-    const [activeTab, setActiveTab] = useState("timeline")
-    const [visibleItems, setVisibleItems] = useState(new Set())
-    const observerRef = useRef<IntersectionObserver | null>(null)
+    const { t } = useTranslation(); // Initialize hook
+    const [activeTab, setActiveTab] = useState("timeline");
+    const [visibleItems, setVisibleItems] = useState(new Set());
+    const observerRef = useRef<IntersectionObserver | null>(null);
 
     useEffect(() => {
         observerRef.current = new IntersectionObserver(
             (entries) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
-                        const target = entry.target as HTMLElement
-                        const index = target.dataset.index
+                        const target = entry.target as HTMLElement;
+                        const index = target.dataset.index;
                         if (index) {
-                            setVisibleItems((prev) => new Set([...prev, index]))
+                            setVisibleItems((prev) => new Set([...prev, index]));
                         }
                     }
-                })
+                });
             },
             { threshold: 0.1 }
-        )
+        );
 
         return () => {
             if (observerRef.current) {
-                observerRef.current.disconnect()
+                observerRef.current.disconnect();
             }
-        }
-    }, [])
+        };
+    }, []);
 
     useEffect(() => {
-        const elements = document.querySelectorAll('[data-animate]')
+        const elements = document.querySelectorAll('[data-animate]');
         elements.forEach((el) => {
             if (observerRef.current) {
-                observerRef.current.observe(el)
+                observerRef.current.observe(el);
             }
-        })
-    }, [activeTab])
+        });
+    }, [activeTab]);
 
-    const timelineEvents = [
+    // useMemo ensures this recalculates when language (t) changes
+    const timelineEvents = useMemo(() => [
         {
             year: "2024",
-            title: "Member of Parliament",
-            organization: "National Assembly",
-            description: "Elected to serve in the National Assembly, representing the interests of constituents and working on legislative initiatives for social and economic development.",
+            title: t("career.timeline.mp.title"),
+            organization: t("career.timeline.mp.org"),
+            description: t("career.timeline.mp.desc"),
             icon: (
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
@@ -55,9 +58,9 @@ const CareerPage = () => {
         },
         {
             year: "2020-2024",
-            title: "Regional Development Director",
-            organization: "Ministry of Economic Development",
-            description: "Led strategic initiatives for regional economic growth, implementing policies that resulted in increased employment and infrastructure development.",
+            title: t("career.timeline.director.title"),
+            organization: t("career.timeline.director.org"),
+            description: t("career.timeline.director.desc"),
             icon: (
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
@@ -66,9 +69,9 @@ const CareerPage = () => {
         },
         {
             year: "2016-2020",
-            title: "Senior Policy Advisor",
-            organization: "National Development Council",
-            description: "Advised on national policy development, focusing on education reform and social welfare programs that improved quality of life for citizens.",
+            title: t("career.timeline.advisor.title"),
+            organization: t("career.timeline.advisor.org"),
+            description: t("career.timeline.advisor.desc"),
             icon: (
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -77,9 +80,9 @@ const CareerPage = () => {
         },
         {
             year: "2012-2016",
-            title: "Deputy Mayor",
-            organization: "Baku City Administration",
-            description: "Managed municipal operations and community development projects, establishing partnerships with local businesses and civic organizations.",
+            title: t("career.timeline.deputy.title"),
+            organization: t("career.timeline.deputy.org"),
+            description: t("career.timeline.deputy.desc"),
             icon: (
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
@@ -88,137 +91,77 @@ const CareerPage = () => {
         },
         {
             year: "2008-2012",
-            title: "Legal Counsel",
-            organization: "Ministry of Justice",
-            description: "Provided legal expertise on constitutional matters and legislative drafting, contributing to the development of transparent governance frameworks.",
+            title: t("career.timeline.counsel.title"),
+            organization: t("career.timeline.counsel.org"),
+            description: t("career.timeline.counsel.desc"),
             icon: (
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
                 </svg>
             )
         }
-    ]
+    ], [t]);
 
-    const accomplishments = [
+    const accomplishments = useMemo(() => [
         {
-            title: "Economic Growth Initiative",
+            title: t("career.accomplishments.economic.title"),
             certificateImage: "https://marketplace.canva.com/EAF5ZVffmZw/1/0/1600w/canva-modern-vintage-certificate-of-achievement-yMEujoaa8Hs.jpg",
-            category: "Economic Development"
+            category: t("career.accomplishments.economic.category")
         },
         {
-            title: "Education Reform Program",
+            title: t("career.accomplishments.education.title"),
             certificateImage: "https://marketplace.canva.com/EAF5ZVffmZw/1/0/1600w/canva-modern-vintage-certificate-of-achievement-yMEujoaa8Hs.jpg",
-            category: "Education"
+            category: t("career.accomplishments.education.category")
         },
         {
-            title: "Healthcare Access Initiative",
+            title: t("career.accomplishments.healthcare.title"),
             certificateImage: "https://marketplace.canva.com/EAF5ZVffmZw/1/0/1600w/canva-modern-vintage-certificate-of-achievement-yMEujoaa8Hs.jpg",
-            category: "Healthcare"
+            category: t("career.accomplishments.healthcare.category")
         },
         {
-            title: "Youth Employment Program",
+            title: t("career.accomplishments.employment.title"),
             certificateImage: "https://marketplace.canva.com/EAF5ZVffmZw/1/0/1600w/canva-modern-vintage-certificate-of-achievement-yMEujoaa8Hs.jpg",
-            category: "Employment"
+            category: t("career.accomplishments.employment.category")
         },
         {
-            title: "Infrastructure Development",
+            title: t("career.accomplishments.infrastructure.title"),
             certificateImage: "https://marketplace.canva.com/EAF5ZVffmZw/1/0/1600w/canva-modern-vintage-certificate-of-achievement-yMEujoaa8Hs.jpg",
-            category: "Infrastructure"
+            category: t("career.accomplishments.infrastructure.category")
         }
-    ]
+    ], [t]);
 
     return (
-        <div className=" bg-gradient-to-br from-slate-200 via-white to-blue-50/30" style={{ fontFamily: "zain" }}>
+        <div className="bg-gradient-to-br from-slate-200 via-white to-blue-50/30" style={{ fontFamily: "livvic" }}>
             <style>{`
                 @keyframes fadeInUp {
-                    from {
-                        opacity: 0;
-                        transform: translateY(30px);
-                    }
-                    to {
-                        opacity: 1;
-                        transform: translateY(0);
-                    }
+                    from { opacity: 0; transform: translateY(30px); }
+                    to { opacity: 1; transform: translateY(0); }
                 }
-
                 @keyframes pulse-subtle {
-                    0%, 100% {
-                        opacity: 1;
-                        transform: scale(1);
-                    }
-                    50% {
-                        opacity: 0.95;
-                        transform: scale(1.02);
-                    }
+                    0%, 100% { opacity: 1; transform: scale(1); }
+                    50% { opacity: 0.95; transform: scale(1.02); }
                 }
-
                 @keyframes pulse-dot {
-                    0%, 100% {
-                        transform: translate(-50%, -50%) scale(1);
-                        box-shadow: 0 0 0 0 rgba(30, 58, 138, 0.4);
-                    }
-                    50% {
-                        transform: translate(-50%, -50%) scale(1.1);
-                        box-shadow: 0 0 0 8px rgba(30, 58, 138, 0);
-                    }
+                    0%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 0 0 rgba(30, 58, 138, 0.4); }
+                    50% { transform: translate(-50%, -50%) scale(1.1); box-shadow: 0 0 0 8px rgba(30, 58, 138, 0); }
                 }
-
                 @keyframes shimmer {
-                    0% {
-                        background-position: -1000px 0;
-                    }
-                    100% {
-                        background-position: 1000px 0;
-                    }
+                    0% { background-position: -1000px 0; }
+                    100% { background-position: 1000px 0; }
                 }
-
                 @keyframes float {
-                    0%, 100% {
-                        transform: translateY(0px);
-                    }
-                    50% {
-                        transform: translateY(-10px);
-                    }
+                    0%, 100% { transform: translateY(0px); }
+                    50% { transform: translateY(-10px); }
                 }
-
-                .animate-fadeInUp {
-                    animation: fadeInUp 0.8s ease-out forwards;
-                }
-
-                .animate-pulse-subtle {
-                    animation: pulse-subtle 3s ease-in-out infinite;
-                }
-
-                .animate-pulse-dot {
-                    animation: pulse-dot 2s ease-in-out infinite;
-                }
-
-                .animate-float {
-                    animation: float 3s ease-in-out infinite;
-                }
-
-                .glass-effect {
-                    background: rgba(255, 255, 255, 0.7);
-                    backdrop-filter: blur(12px);
-                    -webkit-backdrop-filter: blur(12px);
-                }
-
-                .premium-shadow {
-                    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05),
-                                0 2px 4px -1px rgba(0, 0, 0, 0.03);
-                }
-
-                .premium-shadow-lg {
-                    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08),
-                                0 10px 10px -5px rgba(0, 0, 0, 0.04);
-                }
-
-                .premium-shadow-hover {
-                    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
-                }
+                .animate-fadeInUp { animation: fadeInUp 0.8s ease-out forwards; }
+                .animate-pulse-subtle { animation: pulse-subtle 3s ease-in-out infinite; }
+                .animate-pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+                .animate-float { animation: float 3s ease-in-out infinite; }
+                .glass-effect { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+                .premium-shadow { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03); }
+                .premium-shadow-lg { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+                .premium-shadow-hover { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15); }
             `}</style>
-
-
 
             {/* Tab Navigation */}
             <div className="glass-effect border-b border-gray-200/50 sticky top-0 z-10 premium-shadow">
@@ -231,7 +174,7 @@ const CareerPage = () => {
                                 : "text-gray-600 hover:text-gray-900"
                                 }`}
                         >
-                            <span className="relative z-10">Career Timeline</span>
+                            <span className="relative z-10">{t("career.tabs.timeline")}</span>
                             {activeTab === "timeline" && (
                                 <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-blue-900 to-blue-700 rounded-full"></div>
                             )}
@@ -243,7 +186,7 @@ const CareerPage = () => {
                                 : "text-gray-600 hover:text-gray-900"
                                 }`}
                         >
-                            <span className="relative z-10">Key Accomplishments</span>
+                            <span className="relative z-10">{t("career.tabs.accomplishments")}</span>
                             {activeTab === "accomplishments" && (
                                 <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-blue-900 to-blue-700 rounded-full"></div>
                             )}
@@ -257,9 +200,9 @@ const CareerPage = () => {
                 {activeTab === "timeline" && (
                     <div className="space-y-12">
                         <div className="text-center mb-16 animate-fadeInUp">
-                            <h2 className="text-4xl font-bold text-gray-900 mb-4 tracking-tight">Professional Journey</h2>
+                            <h2 className="text-4xl font-bold text-gray-900 mb-4 tracking-tight">{t("career.header.title")}</h2>
                             <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
-                                Over 15 years of progressive leadership experience in public service and policy development
+                                {t("career.header.subtitle")}
                             </p>
                         </div>
 
@@ -316,8 +259,6 @@ const CareerPage = () => {
 
                 {activeTab === "accomplishments" && (
                     <section className="w-full px-0 lg:px-40 overflow-hidden">
-
-
                         <Swiper
                             effect="coverflow"
                             centeredSlides
@@ -347,11 +288,6 @@ const CareerPage = () => {
                                             perspective: "1000px"
                                         }}
                                     >
-                                        {/* Animated background gradient */}
-
-                                        {/* Shimmer effect */}
-
-
                                         <div className="relative z-10">
                                             {/* Category badge with glow */}
                                             <div className="inline-flex items-center gap-2 mb-3">
@@ -371,14 +307,11 @@ const CareerPage = () => {
 
                                                 {/* Main image container */}
                                                 <div className="relative rounded-2xl overflow-hidden premium-shadow-lg">
-
                                                     <img
                                                         src={item.certificateImage}
                                                         alt={`${item.title} Certificate`}
                                                         className="relative w-full h-auto rounded-2xl transform transition-all duration-500 "
                                                     />
-
-                                                    {/* Corner accent */}
                                                 </div>
 
                                                 {/* Floating badge */}
@@ -386,7 +319,7 @@ const CareerPage = () => {
                                                     <svg className="w-4 h-4 inline mr-1" fill="currentColor" viewBox="0 0 20 20">
                                                         <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                                                     </svg>
-                                                    Certified
+                                                    {t("career.badges.certified")}
                                                 </div>
                                             </div>
                                         </div>
@@ -394,8 +327,6 @@ const CareerPage = () => {
                                 </SwiperSlide>
                             ))}
                         </Swiper>
-
-
                     </section>
                 )}
             </div>

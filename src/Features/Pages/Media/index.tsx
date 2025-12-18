@@ -3,6 +3,7 @@ import { client } from '../../../lib/sanity';
 import imageUrlBuilder from '@sanity/image-url';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, Aperture, Layers, Maximize2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next'; // Import translation hook
 
 const builder = imageUrlBuilder(client);
 const urlFor = (source: any) => builder.image(source);
@@ -15,6 +16,7 @@ const query = `
 `;
 
 const GalleryPage = () => {
+    const { t } = useTranslation(); // Initialize hook
     const [allImages, setAllImages] = useState<any[]>([]);
     const [loading, setLoading] = useState(true);
     const [selectedImage, setSelectedImage] = useState<any>(null);
@@ -64,13 +66,18 @@ const GalleryPage = () => {
         const handleKeyDown = (e: KeyboardEvent) => {
             if (!selectedImage) return;
             if (e.key === 'Escape') setSelectedImage(null);
-            if (e.key === 'ArrowRight' && selectedImage.index < filteredImages.length - 1) {
-                const nextIndex = selectedImage.index + 1;
-                setSelectedImage({ ...filteredImages[nextIndex], index: nextIndex });
+            if (e.key === 'ArrowRight') {
+                // Fix: Ensure we are navigating the filtered list to match UI
+                const currentIndex = filteredImages.findIndex(img => img === selectedImage || (img.articleSlug === selectedImage.articleSlug && img.image === selectedImage.image));
+                if (currentIndex < filteredImages.length - 1) {
+                    setSelectedImage(filteredImages[currentIndex + 1]);
+                }
             }
-            if (e.key === 'ArrowLeft' && selectedImage.index > 0) {
-                const prevIndex = selectedImage.index - 1;
-                setSelectedImage({ ...filteredImages[prevIndex], index: prevIndex });
+            if (e.key === 'ArrowLeft') {
+                const currentIndex = filteredImages.findIndex(img => img === selectedImage || (img.articleSlug === selectedImage.articleSlug && img.image === selectedImage.image));
+                if (currentIndex > 0) {
+                    setSelectedImage(filteredImages[currentIndex - 1]);
+                }
             }
         };
         window.addEventListener('keydown', handleKeyDown);
@@ -81,7 +88,7 @@ const GalleryPage = () => {
     if (loading) {
         return (
             <div className="min-h-screen bg-[#050505] flex items-center justify-center">
-                <div className="w-px h-24 bg-linear-to-b from-transparent via-white to-transparent animate-pulse"></div>
+                <div className="w-px h-24 bg-gradient-to-b from-transparent via-white to-transparent animate-pulse"></div>
             </div>
         );
     }
@@ -91,7 +98,7 @@ const GalleryPage = () => {
 
             {/* --- COOL HEADER --- */}
             <header className="sticky top-0 z-40 border-b border-white/10 bg-[#050505]/80 backdrop-blur-xl">
-                <div className="max-w-[1500px] mx-auto px-6 py-6">
+                <div className="max-w-[1400px] mx-auto px-6 py-6">
                     <div className="flex items-end justify-between">
                         <div>
                             <motion.div
@@ -99,17 +106,19 @@ const GalleryPage = () => {
                                 className="flex items-center gap-2 text-[10px] font-mono text-emerald-500 tracking-widest uppercase mb-2"
                             >
                                 <span className="w-1.5 h-1.5 bg-emerald-500 animate-pulse" />
-                                Live Archive
+                                {t('gallery.header.live_archive')}
                             </motion.div>
                             <h1 className="text-4xl md:text-5xl font-serif text-white tracking-tight leading-none">
-                                Visual <span className="italic text-white/40">Stories</span>
+                                {t('gallery.header.visual')} <span className="italic text-white/40">{t('gallery.header.stories')}</span>
                             </h1>
                         </div>
 
                         {/* Stats Counter */}
                         <div className="hidden sm:flex items-center gap-6">
                             <div className="text-right">
-                                <p className="text-[10px] uppercase tracking-widest text-gray-500 font-mono">Assets</p>
+                                <p className="text-[10px] uppercase tracking-widest text-gray-500 font-mono">
+                                    {t('gallery.header.assets')}
+                                </p>
                                 <p className="text-2xl font-mono font-bold text-white leading-none">
                                     {String(filteredImages.length).padStart(3, '0')}
                                 </p>
@@ -120,7 +129,7 @@ const GalleryPage = () => {
 
                     {/* Filter Bar */}
                     <div className="mt-8 flex gap-6 overflow-x-auto pb-2 scrollbar-hide">
-                        {categories.map(cat => (
+                        {categories.map((cat: any) => (
                             <button
                                 key={cat}
                                 onClick={() => setFilter(cat)}
@@ -128,7 +137,7 @@ const GalleryPage = () => {
                                     ${filter === cat ? 'text-white' : 'text-gray-600 hover:text-gray-400'}
                                 `}
                             >
-                                {cat}
+                                {cat === 'all' ? t('gallery.filter.all') : cat}
                                 {filter === cat && (
                                     <motion.div layoutId="activeTab" className="absolute -bottom-2 left-0 right-0 h-px bg-white" />
                                 )}
@@ -139,7 +148,7 @@ const GalleryPage = () => {
             </header>
 
             {/* --- CONTACT SHEET GRID --- */}
-            <main className="max-w-[1500px] mx-auto px-6 py-12">
+            <main className="max-w-[1400px] mx-auto px-6 py-12">
                 <motion.div
                     layout
                     className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-px bg-white/5 border border-white/5"
@@ -158,7 +167,7 @@ const GalleryPage = () => {
                                     src={urlFor(item.image).width(600).height(600).url()}
                                     alt={item.title}
                                     loading="lazy"
-                                    className="w-full h-full object-cover grayscale-20 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-[cubic-bezier(0.25,0.4,0.25,1)]"
+                                    className="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-[cubic-bezier(0.25,0.4,0.25,1)]"
                                 />
 
                                 {/* Sharp Overlay */}
@@ -189,8 +198,10 @@ const GalleryPage = () => {
                 {filteredImages.length === 0 && (
                     <div className="py-32 text-center border border-white/10 mt-10">
                         <Layers className="w-12 h-12 text-gray-800 mx-auto mb-4" />
-                        <h3 className="text-xl font-serif text-gray-500">No assets found</h3>
-                        <button onClick={() => setFilter('all')} className="mt-4 text-xs font-mono text-emerald-500 uppercase tracking-widest underline">Reset Filter</button>
+                        <h3 className="text-xl font-serif text-gray-500">{t('gallery.empty.title')}</h3>
+                        <button onClick={() => setFilter('all')} className="mt-4 text-xs font-mono text-emerald-500 uppercase tracking-widest underline">
+                            {t('gallery.empty.reset')}
+                        </button>
                     </div>
                 )}
             </main>
@@ -209,25 +220,29 @@ const GalleryPage = () => {
                         </button>
 
                         {/* Navigation */}
-                        {selectedImage.index > 0 && (
+                        {filteredImages.indexOf(selectedImage) > 0 && (
                             <button
                                 className="absolute left-6 z-50 p-4 hover:bg-white/5 transition-colors group hidden md:block"
                                 onClick={(e) => {
                                     e.stopPropagation();
-                                    const idx = selectedImage.index - 1;
-                                    setSelectedImage({ ...filteredImages[idx], index: idx });
+                                    const currentIndex = filteredImages.indexOf(selectedImage);
+                                    if (currentIndex > 0) {
+                                        setSelectedImage(filteredImages[currentIndex - 1]);
+                                    }
                                 }}
                             >
                                 <ChevronLeft className="w-10 h-10 text-white/30 group-hover:text-white stroke-1 transition-colors" />
                             </button>
                         )}
-                        {selectedImage.index < filteredImages.length - 1 && (
+                        {filteredImages.indexOf(selectedImage) < filteredImages.length - 1 && (
                             <button
                                 className="absolute right-6 z-50 p-4 hover:bg-white/5 transition-colors group hidden md:block"
                                 onClick={(e) => {
                                     e.stopPropagation();
-                                    const idx = selectedImage.index + 1;
-                                    setSelectedImage({ ...filteredImages[idx], index: idx });
+                                    const currentIndex = filteredImages.indexOf(selectedImage);
+                                    if (currentIndex < filteredImages.length - 1) {
+                                        setSelectedImage(filteredImages[currentIndex + 1]);
+                                    }
                                 }}
                             >
                                 <ChevronRight className="w-10 h-10 text-white/30 group-hover:text-white stroke-1 transition-colors" />
@@ -250,7 +265,7 @@ const GalleryPage = () => {
                             <div className="mt-8 text-center max-w-2xl">
                                 <div className="flex items-center justify-center gap-3 mb-3">
                                     <span className="text-[10px] font-mono text-emerald-500 uppercase tracking-widest bg-emerald-500/10 px-2 py-1">
-                                        {selectedImage.category?.title || 'Uncategorized'}
+                                        {selectedImage.category?.title || t('gallery.modal.uncategorized')}
                                     </span>
                                     <span className="text-[10px] font-mono text-gray-500">
                                         {new Date(selectedImage.date).toLocaleDateString()}
@@ -261,7 +276,7 @@ const GalleryPage = () => {
                                     href={`/news/${selectedImage.articleSlug}`}
                                     className="inline-flex items-center gap-2 text-xs font-mono text-gray-400 hover:text-white border-b border-gray-800 hover:border-white transition-all pb-1"
                                 >
-                                    Read Full Story <span className="text-lg leading-none">&rarr;</span>
+                                    {t('gallery.modal.read_more')} <span className="text-lg leading-none">&rarr;</span>
                                 </a>
                             </div>
                         </div>

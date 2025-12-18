@@ -3,9 +3,18 @@ import { Link } from "react-router"
 import { NavbarItem } from "../../Constants/NavbarItem"
 import type { NavbarItems } from "../../Types/Global"
 import LanguageSwitcher from "../../Features/Components/LanguageSwitcher"
+import { useTranslation } from "react-i18next" // 1. Import hook
 
 const Header = () => {
+    const { t } = useTranslation(); // 2. Initialize hook
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+
+    // Helper to generate translation keys from your existing NavbarItem names
+    // Example: "Home" -> "nav.home", "Contact Us" -> "nav.contact_us"
+    const getNavLabel = (name: string) => {
+        const key = `nav.${name.toLowerCase().replace(/\s+/g, '_')}`;
+        return t(key, name); // Returns translation, falls back to original name if missing
+    }
 
     return (
         <header className="bg-gradient-to-br from-blue-950 via-blue-900 to-blue-950 shadow-lg">
@@ -13,8 +22,9 @@ const Header = () => {
                 <div className="flex justify-between items-center h-24">
                     <div className="flex justify-between items-center space-x-4">
                         <Link to="/" className="flex items-center space-x-3 sm:space-x-4 group z-10">
-                            <h1 className="text-5xl sm:text-6xl text-white  tracking-tight transition-opacity duration-300 group-hover:opacity-80" style={{ fontFamily: 'birthstone, serif' }}>
-                                Razi Nurullayev
+                            {/* Translated Name */}
+                            <h1 className="text-5xl sm:text-6xl text-white tracking-tight transition-opacity duration-300 group-hover:opacity-80" style={{ fontFamily: 'birthstone, serif' }}>
+                                {t('header.title')}
                             </h1>
 
                             <div className="hidden sm:block h-8 w-px bg-white/20"></div>
@@ -23,16 +33,13 @@ const Header = () => {
                                 <img
                                     className="w-0 h-0 sm:w-12 sm:h-12 object-contain"
                                     src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Milli_C%C9%99bh%C9%99_Partiyas%C4%B1n%C4%B1n_loqosu.svg/1200px-Milli_C%C9%99bh%C9%99_Partiyas%C4%B1n%C4%B1n_loqosu.svg.png"
-                                    alt="Party Logo"
+                                    alt={t('header.logo_alt')} // Translated Alt Text
                                 />
                             </div>
-
-
                         </Link>
 
                         <LanguageSwitcher />
                     </div>
-
 
                     {/* Desktop Navigation */}
                     <nav className="hidden md:block">
@@ -42,18 +49,15 @@ const Header = () => {
                                     <Link
                                         to={item.path}
                                         className="px-4 py-2 text-2xl font-medium text-white/90 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-300"
-                                        style={{ fontFamily: 'zain, serif' }}
+                                        style={{ fontFamily: 'livvic, serif' }}
                                     >
-                                        {item.name}
+                                        {/* Dynamic Translation */}
+                                        {getNavLabel(item.name)}
                                     </Link>
-
                                 </li>
-
                             ))}
                         </ul>
-
                     </nav>
-
 
                     {/* Animated Hamburger Menu Button */}
                     <button
@@ -101,7 +105,8 @@ const Header = () => {
                                         onClick={() => setMobileMenuOpen(false)}
                                         className="block px-4 py-3 text-base font-medium text-white/90 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-200"
                                     >
-                                        {item.name}
+                                        {/* Dynamic Translation */}
+                                        {getNavLabel(item.name)}
                                     </Link>
                                 </li>
                             ))}

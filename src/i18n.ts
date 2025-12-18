@@ -1,36 +1,29 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 
+// Import your translation files directly
+import enJSON from "./locales/en.json";
+import ruJSON from "./locales/ru.json";
+import azJSON from "./locales/az.json";
+
 i18n
-    .use(initReactI18next)
+    .use(initReactI18next) // passes i18n down to react-i18next
     .init({
         resources: {
-            az: {
-                translation: {
-                    welcome: "Xoş gəlmisiniz",
-                    home: "Ana səhifə",
-                    about: "Haqqımızda",
-                },
-            },
             en: {
-                translation: {
-                    welcome: "Welcome",
-                    home: "Home",
-                    about: "About",
-                },
+                translation: enJSON
             },
             ru: {
-                translation: {
-                    welcome: "Добро пожаловать",
-                    home: "Главная",
-                    about: "О нас",
-                },
+                translation: ruJSON
+            },
+            az: {
+                translation: azJSON
             },
         },
-        lng: localStorage.getItem("lang") || "az", // ✅ BURADA olmalıdır
-        fallbackLng: "az",
+        lng: "az", // default language to use on startup
+        fallbackLng: "az", // fallback language if a translation is missing
         interpolation: {
-            escapeValue: false,
+            escapeValue: false, // react already safes from xss
         },
     });
 

@@ -1,6 +1,8 @@
 import { Link } from "react-router"
+import { useTranslation } from "react-i18next"
 
 const Footer = () => {
+    const { t } = useTranslation();
     const currentYear = new Date().getFullYear()
 
     const socialLinks = [
@@ -46,21 +48,20 @@ const Footer = () => {
             url: "https://www.instagram.com/razinurullayev/",
             icon: (
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
                 </svg>
             )
         }
     ]
 
+    // Defined inside component so it re-renders on language change
     const footerLinks = [
-        { name: "Media", path: "/media" },
-        { name: "Contact", path: "/contact" },
-        { name: "News", path: "/news" },
-        { name: "Career", path: "/career" },
-        { name: "Biography", path: "/biography" },
-        { name: "Blog", path: "https://blog.razinurullayev.com/?_gl=1*150i9lf*_ga*ODc5NDA4NDMyLjE3NjUzMDYwMjI.*_ga_MN069E5CMN*czE3NjU3MTY4NjQkbzIkZzAkdDE3NjU3MTY4NjQkajYwJGwwJGgw" }
-
-
+        { name: t('nav.media'), path: "/media" },
+        { name: t('nav.contact'), path: "/contact" },
+        { name: t('nav.news'), path: "/news" },
+        { name: t('nav.career'), path: "/career" },
+        { name: t('nav.biography'), path: "/biography" },
+        { name: t('nav.blog'), path: "https://blog.razinurullayev.com/?_gl=1*150i9lf*_ga*ODc5NDA4NDMyLjE3NjUzMDYwMjI.*_ga_MN069E5CMN*czE3NjU3MTY4NjQkbzIkZzAkdDE3NjU3MTY4NjQkajYwJGwwJGgw" }
     ]
 
     return (
@@ -74,37 +75,27 @@ const Footer = () => {
                             <img
                                 className="w-16 h-16 object-contain bg-white/10 backdrop-blur-sm p-2 rounded-lg"
                                 src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Emblem_of_Azerbaijan.svg"
-                                alt="Party Logo"
+                                alt={t('header.logo_alt')}
                             />
-                            <h2 className="text-4xl " style={{ fontFamily: 'birthstone, serif' }}>Razi Nurullayev</h2>
+                            {/* Uses the same title key as header for consistency */}
+                            <h2 className="text-4xl" style={{ fontFamily: 'birthstone, serif' }}>{t('header.title')}</h2>
                         </div>
                         <p className="text-white/70 text-sm leading-relaxed">
-                            We work together for a better future.
+                            {t('footer.slogan_line_1')}
                             <br />
-                            We serve the people with honesty and dedication.
+                            {t('footer.slogan_line_2')}
                         </p>
                     </div>
 
                     {/* Quick Links */}
                     <div className="md:mx-auto">
-                        <h3 className="text-lg font-semibold mb-4">Quick Links</h3>
+                        <h3 className="text-lg font-semibold mb-4">{t('footer.headers.quick_links')}</h3>
                         <ul className="space-y-2">
                             {footerLinks.map((link) => (
                                 <li key={link.name}>
                                     <Link
                                         to={link.path}
-                                        className="
-  text-white/70
-  hover:text-white
-  text-sm
-  inline-block
-  transform
-  transition-all
-  duration-300
-  ease-out
-  hover:translate-x-1
-"
-
+                                        className="text-white/70 hover:text-white text-sm inline-block transform transition-all duration-300 ease-out hover:translate-x-1"
                                     >
                                         {link.name}
                                     </Link>
@@ -115,7 +106,7 @@ const Footer = () => {
 
                     {/* Social Media */}
                     <div className="md:ml-auto">
-                        <h3 className="text-lg font-semibold mb-4">Social Media</h3>
+                        <h3 className="text-lg font-semibold mb-4">{t('footer.headers.social')}</h3>
                         <div className="flex flex-wrap gap-3">
                             {socialLinks.map((social) => (
                                 <a
@@ -144,10 +135,10 @@ const Footer = () => {
                 {/* Bottom Bar */}
                 <div className="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
                     <p className="text-white/60 text-sm">
-                        © {currentYear} Razi Nurullayev. All rights reserved.
+                        © {currentYear} {t('header.title')}. {t('footer.copyright')}
                     </p>
                     <p className="text-white/60 text-sm">
-                        Built with dedication for the people
+                        {t('footer.tagline')}
                     </p>
                 </div>
             </div>

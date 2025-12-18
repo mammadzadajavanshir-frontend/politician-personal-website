@@ -1,5 +1,257 @@
 {
-    "welcome": "Xoş gəlmisiniz",
-    "description": "Bu mənim saytımın təsviridir",
-    "button": "Davam et"
+    "header": {
+        "title": "Razi Nurullayev",
+        "logo_alt": "Partiya Logosu"
+    },
+    "nav": {
+        "home": "Ana Səhifə",
+        "about": "Haqqında",
+        "career": "Karyera",
+        "activity": "Fəaliyyət",
+        "media": "Media",
+        "news": "Xəbərlər",
+        "program": "Proqram",
+        "contact": "Əlaqə",
+        "biography": "Bioqrafiya",
+        "blog": "Bloq"
+    },
+    "footer": {
+        "slogan_line_1": "Biz daha yaxşı gələcək üçün birlikdə çalışırıq.",
+        "slogan_line_2": "Biz xalqa dürüstlük və sədaqətlə xidmət edirik.",
+        "headers": {
+            "quick_links": "Faydalı Linklər",
+            "social": "Sosial Media"
+        },
+        "copyright": "Bütün hüquqlar qorunur.",
+        "tagline": "Xalq üçün sədaqətlə hazırlanmışdır"
+    },
+    "contact": {
+        "title": "Bizimlə Əlaqə",
+        "info": {
+            "phone": "Telefon",
+            "email": "E-poçt",
+            "office": "Ünvan",
+            "office_address": "Azərbaycan Respublikası, Bakı, AZ 1152, Parlament prospekti, 1, Milli Məclis",
+            "hours": "İş Saatları",
+            "hours_value": "B.e - Cümə: 09:00 - 18:00<br/>Şənbə: 10:00 - 16:00"
+        },
+        "form": {
+            "title": "Mesaj Göndərin",
+            "name_placeholder": "Tam Adınız",
+            "email_placeholder": "E-poçt ünvanı",
+            "message_placeholder": "Mesajınız",
+            "submit": "Göndər",
+            "sending": "Göndərilir...",
+            "success": "✅ Mesajınız uğurla göndərildi.",
+            "error": "❌ Xəta: {{message}}. Zəhmət olmasa yenidən cəhd edin."
+        }
+    },
+    "career": {
+        "tabs": {
+            "timeline": "Karyera Xronologiyası",
+            "accomplishments": "Əsas Nailiyyətlər"
+        },
+        "header": {
+            "title": "Peşəkar Yol",
+            "subtitle": "Dövlət qulluğu və siyasətin hazırlanmasında 15 ildən artıq mütərəqqi rəhbərlik təcrübəsi"
+        },
+        "timeline": {
+            "mp": {
+                "title": "Milli Məclisin Deputatı",
+                "org": "Milli Məclis",
+                "desc": "Seçicilərin maraqlarını təmsil etmək və sosial-iqtisadi inkişaf üçün qanunvericilik təşəbbüsləri üzərində işləmək üçün Milli Məclisə seçilmişdir."
+            },
+            "director": {
+                "title": "Regional İnkişaf üzrə Direktor",
+                "org": "İqtisadiyyat Nazirliyi",
+                "desc": "Məşğulluğun artmasına və infrastrukturun inkişafına səbəb olan siyasətləri həyata keçirərək, regional iqtisadi artım üçün strateji təşəbbüslərə rəhbərlik etmişdir."
+            },
+            "advisor": {
+                "title": "Baş Siyasət Müşaviri",
+                "org": "Milli İnkişaf Şurası",
+                "desc": "Vətəndaşların həyat keyfiyyətini yaxşılaşdıran təhsil islahatları və sosial rifah proqramlarına diqqət yetirərək milli siyasətin hazırlanması üzrə məsləhətlər vermişdir."
+            },
+            "deputy": {
+                "title": "Başçının Müavini",
+                "org": "Bakı Şəhər İcra Hakimiyyəti",
+                "desc": "Yerli biznes və vətəndaş cəmiyyəti təşkilatları ilə tərəfdaşlıq əlaqələri quraraq, bələdiyyə əməliyyatlarını və icma inkişafı layihələrini idarə etmişdir."
+            },
+            "counsel": {
+                "title": "Hüquq Müşaviri",
+                "org": "Ədliyyə Nazirliyi",
+                "desc": "Şəffaf idarəetmə çərçivələrinin inkişafına töhfə verərək, konstitusiya məsələləri və qanunvericilik layihələrinin hazırlanması üzrə hüquqi ekspertiza təmin etmişdir."
+            }
+        },
+        "accomplishments": {
+            "economic": {
+                "title": "İqtisadi Artım Təşəbbüsü",
+                "category": "İqtisadi İnkişaf"
+            },
+            "education": {
+                "title": "Təhsil İslahatı Proqramı",
+                "category": "Təhsil"
+            },
+            "healthcare": {
+                "title": "Səhiyyəyə Əlçatanlıq Təşəbbüsü",
+                "category": "Səhiyyə"
+            },
+            "employment": {
+                "title": "Gənclərin Məşğulluğu Proqramı",
+                "category": "Məşğulluq"
+            },
+            "infrastructure": {
+                "title": "İnfrastrukturun İnkişafı",
+                "category": "İnfrastruktur"
+            }
+        },
+        "badges": {
+            "certified": "Sertifikatlı"
+        }
+    },
+    "career_banner": {
+        "title": "Karyera və Nailiyyətlər",
+        "subtitle": "Sədaqətli xidmət, təsirli liderlik və cəmiyyətimizdə müsbət dəyişikliklər yaratmaq öhdəliyi ilə dolu bir yol"
+    },
+    "biography_page": {
+        "tagline": "Azərbaycana Şərəflə Xidmət",
+        "name": "Razi Nurullayev",
+        "roles": {
+            "mp": "Milli Məclis Deputatı",
+            "chairman": "Milli Cəbhə Partiyasının Sədri"
+        },
+        "quote": "\"Rəhbərlik sadəcə idarə etmək deyil, xalqa xidmət etmək və dürüstlüklə çalışmaqdır.\"",
+        "stats": {
+            "experience": "İllik Təcrübə",
+            "projects": "Layihələr",
+            "impact": "Təsir"
+        },
+        "alt_flag": "Azərbaycan Gerbi",
+        "alt_portrait": "Razi Nurullayevin Portreti"
+    },
+    "b_page": {
+        "stats": {
+            "birth_year": {
+                "value": "1971",
+                "label": "Doğum ili"
+            },
+            "languages": {
+                "value": "5",
+                "label": "Dil bilgisi"
+            },
+            "election_year": {
+                "value": "2020",
+                "label": "Deputat seçilmə ili"
+            }
+        },
+        "early_life": {
+            "title": "İlk Həyatı və Təhsili",
+            "intro": "Razi Nurullayev — <strong class='text-[#0f1d3d]'>1 aprel 1971-ci</strong> ildə İmişli rayonunun Xəlfəli kəndində anadan olmuş Azərbaycan siyasətçisidir.",
+            "education_title": "Təhsil Mərhələləri",
+            "edu_1": {
+                "year": "1978–1988",
+                "desc": "İmişli rayonu Xəlfəli kənd orta məktəbi"
+            },
+            "edu_2": {
+                "year": "1992–1997",
+                "desc": "Azərbaycan Dillər Universiteti (ingilis-fransız dilləri fakültəsi)"
+            },
+            "edu_3": {
+                "year": "2000–2005",
+                "desc": "Cənubi-Rusiya Humanitar İnstitutu, hüquq fakültəsi"
+            },
+            "edu_4": {
+                "year": "2004",
+                "desc": "Kanada, Montrealdə John Abbott College-də Beynəlxalq İnsan Hüquqları üzrə təlim"
+            },
+            "edu_5": {
+                "year": "2009",
+                "desc": "ABŞ, Kolumbiya Universiteti, Beynəlxalq və Dövlət Siyasəti Məktəbi kursu"
+            },
+            "languages_note": "<strong class='text-[#0f1d3d]'>Dil bilikləri:</strong> Azərbaycan, rus, ingilis, fransız və türk dillərini bilir"
+        },
+        "career": {
+            "title": "Əmək və Peşəkar Fəaliyyət",
+            "journalism": {
+                "title": "Jurnalistika və Media",
+                "desc": "\"ÇAĞ\" qəzetində beynəlxalq siyasət, mədəniyyət və inkişaf mövzularında yazılar yazıb və xarici qəzetlərdən tərcümələr edib."
+            },
+            "management": {
+                "title": "VIP Xidmət və İdarəetmə",
+                "desc": "\"Hyatt Regency\" hotelində çalışıb; müxtəlif şirkətlərdə tərcüməçi və menecer köməkçisi kimi fəaliyyət göstərib."
+            },
+            "academic": {
+                "title": "Akademik Fəaliyyət",
+                "desc": "Azərbaycan Dillər Universitetində ingilis dili üzrə mühazirələr deyib və AMEA institularında elmi işçi olub."
+            }
+        },
+        "public_activity": {
+            "title": "İctimai Fəaliyyət",
+            "p1": "Razi Nurullayev uzun illər ərzində vətəndaş cəmiyyəti institutlarında, ictimai birliklərdə və siyasi platformalarda fəal iştirak etmişdir. O, ictimai maarifləndirmə, sosial ədalət, insan hüquqları və demokratik inkişaf mövzularında çıxışlar edib.",
+            "p2": "Müxtəlif regionlarda vətəndaşlarla görüşlər keçirərək onların problemlərini dinləmiş, sosial məsələlərin parlament səviyyəsində qaldırılmasına təşəbbüs göstərmişdir."
+        },
+        "political_activity": {
+            "title": "Siyasi Fəaliyyət",
+            "intro": "Razi Nurullayev Azərbaycan siyasətində müxalifət fəaliyyəti ilə tanınmışdır. O, uzun müddət <strong class='text-white'>Azərbaycan Xalq Cəbhəsi Partiyasında</strong> rəhbər vəzifələrdə çalışmış, xarici əlaqələr üzrə sədr müavini olmuşdur.",
+            "event_2015": {
+                "year": "2015",
+                "title": "Milli Cəbhə Partiyasının təsisi",
+                "desc": "Partiyanın sədri seçilmişdir"
+            },
+            "event_2020": {
+                "year": "2020",
+                "title": "Milli Məclis Deputatı",
+                "desc": "79 saylı İmişli seçki dairəsi"
+            }
+        },
+        "awards": {
+            "title": "Mükafatlar və Təltiflər",
+            "desc": "Razi Nurullayev Azərbaycan Respublikasında ictimai-siyasi fəaliyyətinə görə <strong class='text-[#0f1d3d]'>\"Heydər Əliyevin 100 illiyi (1923–2023)\"</strong> yubiley medalı ilə təltif edilmişdir."
+        },
+        "family": {
+            "title": "Ailə",
+            "desc": "Razi Nurullayev ailəlidir və iki övladı var. Şəxsi həyatını ictimai fəaliyyətdən kənarda saxlamağa üstünlük verir."
+        },
+        "footer": {
+            "role": "Azərbaycan Respublikası Milli Məclisinin deputatı",
+            "rights": "Bütün hüquqlar qorunur"
+        }
+    },
+    "gallery": {
+        "header": {
+            "live_archive": "Canlı Arxiv",
+            "visual": "Vizual",
+            "stories": "Hekayələr",
+            "assets": "Resurslar"
+        },
+        "filter": {
+            "all": "Hamısı"
+        },
+        "empty": {
+            "title": "Heç nə tapılmadı",
+            "reset": "Filtri sıfırla"
+        },
+        "modal": {
+            "uncategorized": "Kateqoriyasız",
+            "read_more": "Tam oxu"
+        }
+    },
+    "news_page": {
+        "header": {
+            "subtitle": "Jurnal",
+            "title": "Xəbərlər"
+        },
+        "filter": {
+            "all": "Hamısı"
+        },
+        "search": {
+            "placeholder": "Axtar..."
+        },
+        "card": {
+            "read_more": "Oxu"
+        },
+        "empty": {
+            "title": "Nəticə tapılmadı.",
+            "reset": "Filtrləri təmizlə"
+        }
+    }
 }

@@ -1,0 +1,257 @@
+{
+    "header": {
+        "title": "Razi Nurullayev",
+        "logo_alt": "Party Logo"
+    },
+    "nav": {
+        "home": "Home",
+        "about": "About",
+        "career": "Career",
+        "activity": "Activity",
+        "media": "Media",
+        "news": "News",
+        "program": "Program",
+        "contact": "Contact",
+        "biography": "Biography",
+        "blog": "Blog"
+    },
+    "footer": {
+        "slogan_line_1": "We work together for a better future.",
+        "slogan_line_2": "We serve the people with honesty and dedication.",
+        "headers": {
+            "quick_links": "Quick Links",
+            "social": "Social Media"
+        },
+        "copyright": "All rights reserved.",
+        "tagline": "Built with dedication for the people"
+    },
+    "contact": {
+        "title": "Contact Us",
+        "info": {
+            "phone": "Phone",
+            "email": "Email",
+            "office": "Office",
+            "office_address": "1 Parliament Avenue, Baku, AZ 1152, Azerbaijan Republic, National Assembly",
+            "hours": "Business Hours",
+            "hours_value": "Mon - Fri: 9:00 AM - 6:00 PM<br/>Sat: 10:00 AM - 4:00 PM"
+        },
+        "form": {
+            "title": "Send a Message",
+            "name_placeholder": "Full Name",
+            "email_placeholder": "Email Address",
+            "message_placeholder": "Your Message",
+            "submit": "Submit",
+            "sending": "Sending...",
+            "success": "✅ Your message has been sent successfully.",
+            "error": "❌ Error: {{message}}. Please try again."
+        }
+    },
+    "career": {
+        "tabs": {
+            "timeline": "Career Timeline",
+            "accomplishments": "Key Accomplishments"
+        },
+        "header": {
+            "title": "Professional Journey",
+            "subtitle": "Over 15 years of progressive leadership experience in public service and policy development"
+        },
+        "timeline": {
+            "mp": {
+                "title": "Member of Parliament",
+                "org": "National Assembly",
+                "desc": "Elected to serve in the National Assembly, representing the interests of constituents and working on legislative initiatives for social and economic development."
+            },
+            "director": {
+                "title": "Regional Development Director",
+                "org": "Ministry of Economic Development",
+                "desc": "Led strategic initiatives for regional economic growth, implementing policies that resulted in increased employment and infrastructure development."
+            },
+            "advisor": {
+                "title": "Senior Policy Advisor",
+                "org": "National Development Council",
+                "desc": "Advised on national policy development, focusing on education reform and social welfare programs that improved quality of life for citizens."
+            },
+            "deputy": {
+                "title": "Deputy Mayor",
+                "org": "Baku City Administration",
+                "desc": "Managed municipal operations and community development projects, establishing partnerships with local businesses and civic organizations."
+            },
+            "counsel": {
+                "title": "Legal Counsel",
+                "org": "Ministry of Justice",
+                "desc": "Provided legal expertise on constitutional matters and legislative drafting, contributing to the development of transparent governance frameworks."
+            }
+        },
+        "accomplishments": {
+            "economic": {
+                "title": "Economic Growth Initiative",
+                "category": "Economic Development"
+            },
+            "education": {
+                "title": "Education Reform Program",
+                "category": "Education"
+            },
+            "healthcare": {
+                "title": "Healthcare Access Initiative",
+                "category": "Healthcare"
+            },
+            "employment": {
+                "title": "Youth Employment Program",
+                "category": "Employment"
+            },
+            "infrastructure": {
+                "title": "Infrastructure Development",
+                "category": "Infrastructure"
+            }
+        },
+        "badges": {
+            "certified": "Certified"
+        }
+    },
+    "career_banner": {
+        "title": "Career & Accomplishments",
+        "subtitle": "A journey of dedicated service, impactful leadership, and commitment to creating positive change in our community"
+    },
+    "biography_page": {
+        "tagline": "Serving Azerbaijan with Honor",
+        "name": "Razi Nurullayev",
+        "roles": {
+            "mp": "Member of Parliament",
+            "chairman": "Chairman of the National Front Party"
+        },
+        "quote": "\"Leadership is not just about managing; it is about serving the people and working with honesty.\"",
+        "stats": {
+            "experience": "Years of Experience",
+            "projects": "Projects",
+            "impact": "Impact"
+        },
+        "alt_flag": "Azerbaijan Emblem",
+        "alt_portrait": "Razi Nurullayev Portrait"
+    },
+    "b_page": {
+        "stats": {
+            "birth_year": {
+                "value": "1971",
+                "label": "Year of Birth"
+            },
+            "languages": {
+                "value": "5",
+                "label": "Languages Spoken"
+            },
+            "election_year": {
+                "value": "2020",
+                "label": "Elected as MP"
+            }
+        },
+        "early_life": {
+            "title": "Early Life & Education",
+            "intro": "Razi Nurullayev is an Azerbaijani politician born on <strong class='text-[#0f1d3d]'>April 1, 1971</strong> in the Khelfeli village of Imishli district.",
+            "education_title": "Education Milestones",
+            "edu_1": {
+                "year": "1978–1988",
+                "desc": "Imishli district Khelfeli village secondary school"
+            },
+            "edu_2": {
+                "year": "1992–1997",
+                "desc": "Azerbaijan University of Languages (English-French faculty)"
+            },
+            "edu_3": {
+                "year": "2000–2005",
+                "desc": "Southern Russian Humanitarian Institute, Faculty of Law"
+            },
+            "edu_4": {
+                "year": "2004",
+                "desc": "Canada, Montreal - John Abbott College, International Human Rights Training"
+            },
+            "edu_5": {
+                "year": "2009",
+                "desc": "USA, Columbia University, School of International and Public Affairs course"
+            },
+            "languages_note": "<strong class='text-[#0f1d3d]'>Languages:</strong> Fluent in Azerbaijani, Russian, English, French, and Turkish"
+        },
+        "career": {
+            "title": "Career & Professional Activity",
+            "journalism": {
+                "title": "Journalism & Media",
+                "desc": "Wrote on international politics, culture, and development for 'CAG' newspaper and translated articles from foreign press."
+            },
+            "management": {
+                "title": "VIP Service & Management",
+                "desc": "Worked at Hyatt Regency Hotel; served as a translator and assistant manager in various companies."
+            },
+            "academic": {
+                "title": "Academic Activity",
+                "desc": "Lectured on English at Azerbaijan University of Languages and was a researcher at ANAS institutes."
+            }
+        },
+        "public_activity": {
+            "title": "Public Activity",
+            "p1": "Razi Nurullayev has been actively involved in civil society institutions, public unions, and political platforms for many years. He has spoken on public awareness, social justice, human rights, and democratic development.",
+            "p2": "He held meetings with citizens in various regions to listen to their problems and initiated raising social issues at the parliamentary level."
+        },
+        "political_activity": {
+            "title": "Political Activity",
+            "intro": "Razi Nurullayev is known for his opposition activity in Azerbaijani politics. He held leadership positions in the <strong class='text-white'>Azerbaijan Popular Front Party</strong> for a long time, serving as deputy chairman for foreign relations.",
+            "event_2015": {
+                "year": "2015",
+                "title": "Founding of National Front Party",
+                "desc": "Elected Chairman of the Party"
+            },
+            "event_2020": {
+                "year": "2020",
+                "title": "Member of Parliament",
+                "desc": "Imishli Election Constituency No. 79"
+            }
+        },
+        "awards": {
+            "title": "Awards & Honors",
+            "desc": "Razi Nurullayev was awarded the <strong class='text-[#0f1d3d]'>\"Heydar Aliyev's 100th Anniversary (1923–2023)\"</strong> jubilee medal for his socio-political activities in the Republic of Azerbaijan."
+        },
+        "family": {
+            "title": "Family",
+            "desc": "Razi Nurullayev is married and has two children. He prefers to keep his personal life out of the public eye."
+        },
+        "footer": {
+            "role": "Member of the Milli Majlis of the Republic of Azerbaijan",
+            "rights": "All rights reserved"
+        }
+    },
+    "gallery": {
+        "header": {
+            "live_archive": "Live Archive",
+            "visual": "Visual",
+            "stories": "Stories",
+            "assets": "Assets"
+        },
+        "filter": {
+            "all": "All"
+        },
+        "empty": {
+            "title": "No assets found",
+            "reset": "Reset Filter"
+        },
+        "modal": {
+            "uncategorized": "Uncategorized",
+            "read_more": "Read Full Story"
+        }
+    },
+    "news_page": {
+        "header": {
+            "subtitle": "Journal",
+            "title": "News"
+        },
+        "filter": {
+            "all": "All"
+        },
+        "search": {
+            "placeholder": "Search..."
+        },
+        "card": {
+            "read_more": "Read"
+        },
+        "empty": {
+            "title": "No results found.",
+            "reset": "Clear filters"
+        }
+    }
+}

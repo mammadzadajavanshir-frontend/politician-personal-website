@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
-import { client, urlFor } from '../../../lib/sanity';
-import { Link, useSearchParams } from 'react-router'; // Changed import
+import React, { useEffect, useState } from 'react';
+import { client, urlFor } from '../../../lib/sanity'; // Adjust path
+import { Link, useSearchParams } from 'react-router';
 import { Search, ArrowUpRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { Variants } from 'framer-motion';
+import { useTranslation } from 'react-i18next'; // Import Hook
 
 // --- Constants & Helpers ---
 const query = `
@@ -15,7 +16,6 @@ const query = `
 const normalize = (text: string) => text.toLowerCase().replace(/ə/g, 'e').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ğ/g, 'g').replace(/ç/g, 'c').replace(/ş/g, 's');
 
 // --- Animation Variants ---
-
 const cardVariants: Variants = {
     hidden: { opacity: 0, y: 20 },
     show: {
@@ -30,6 +30,7 @@ const cardVariants: Variants = {
 };
 
 const NewsPage = () => {
+    const { t, i18n } = useTranslation(); // Use translation hook
     const [news, setNews] = useState<any[]>([]);
     const [loading, setLoading] = useState(true);
     const [isSearchFocused, setIsSearchFocused] = useState(false);
@@ -88,15 +89,17 @@ const NewsPage = () => {
 
             {/* --- HEADER --- */}
             <header className="relative pt-24 pb-16 px-6 md:px-12 lg:px-24 border-b border-[#E5E2D9]">
-                <div className="max-w-[1400px] mx-auto">
+                <div className="max-w-[1300px] mx-auto">
                     <motion.div
                         initial={{ opacity: 0, y: -20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, ease: "easeOut" }}
                     >
-                        <h5 className="text-[#595959] uppercase tracking-[0.2em] text-xs font-bold mb-4">Jurnal</h5>
+                        <h5 className="text-[#595959] uppercase tracking-[0.2em] text-xs font-bold mb-4">
+                            {t('news_page.header.subtitle')}
+                        </h5>
                         <h1 className="text-6xl md:text-8xl font-serif tracking-tighter leading-none mb-12 text-[#1A1A1A]">
-                            News<span className="text-[#A89F8A]">.</span>
+                            {t('news_page.header.title')}<span className="text-[#A89F8A]">.</span>
                         </h1>
                     </motion.div>
 
@@ -107,7 +110,7 @@ const NewsPage = () => {
                                 onClick={() => handleTagClick(null)}
                                 className={`text-sm uppercase tracking-widest transition-all relative ${!activeTag ? 'text-[#1A1A1A] font-bold' : 'text-[#999999] hover:text-[#595959]'}`}
                             >
-                                All
+                                {t('news_page.filter.all')}
                                 {!activeTag && <motion.div layoutId="underline" className="absolute -bottom-2 left-0 right-0 h-0.5 bg-[#1A1A1A]" />}
                             </button>
                             {allTags.map(tag => (
@@ -126,7 +129,7 @@ const NewsPage = () => {
                         <div className={`relative w-full lg:w-[400px] transition-all duration-500 border-b-2 ${isSearchFocused ? 'border-[#1A1A1A]' : 'border-[#E5E2D9]'}`}>
                             <input
                                 type="text"
-                                placeholder="Search..."
+                                placeholder={t('news_page.search.placeholder')}
                                 value={searchValue}
                                 onFocus={() => setIsSearchFocused(true)}
                                 onBlur={() => setIsSearchFocused(false)}
@@ -141,7 +144,7 @@ const NewsPage = () => {
 
             {/* --- GRID --- */}
             <main className="px-6 md:px-12 lg:px-24 py-20">
-                <div className="max-w-[1400px] mx-auto">
+                <div className="max-w-[1300px] mx-auto">
                     {loading ? (
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
                             {Array.from({ length: 6 }).map((_, i) => (
@@ -181,7 +184,8 @@ const NewsPage = () => {
 
                                             <div className="flex flex-col">
                                                 <div className="flex justify-between items-center mb-4 text-xs uppercase tracking-[0.15em] text-[#595959] font-medium">
-                                                    <span>{new Date(item.publishedAt).toLocaleDateString('az-AZ')}</span>
+                                                    {/* Localized Date using i18n.language */}
+                                                    <span>{new Date(item.publishedAt).toLocaleDateString(i18n.language)}</span>
                                                     {item.tags?.[0] && <span className='text-[#A89F8A]'>#{item.tags[0]}</span>}
                                                 </div>
                                                 <h2 className="text-3xl font-serif leading-snug mb-4 group-hover:underline decoration-2 underline-offset-4 transition-all">
@@ -193,7 +197,7 @@ const NewsPage = () => {
                                                     </p>
                                                 )}
                                                 <div className="mt-auto flex items-center gap-2 text-sm uppercase tracking-widest font-bold group-hover:gap-4 transition-all duration-300">
-                                                    Oxu <ArrowUpRight className="w-4 h-4" />
+                                                    {t('news_page.card.read_more')} <ArrowUpRight className="w-4 h-4" />
                                                 </div>
                                             </div>
                                         </Link>
@@ -205,9 +209,9 @@ const NewsPage = () => {
 
                     {!loading && filteredNews.length === 0 && (
                         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="py-32 text-center border-y border-[#E5E2D9]">
-                            <h3 className="text-2xl font-serif text-[#595959]">Nəticə tapılmadı.</h3>
+                            <h3 className="text-2xl font-serif text-[#595959]">{t('news_page.empty.title')}</h3>
                             <button onClick={() => setSearchParams({})} className="mt-4 text-[#1A1A1A] underline underline-offset-4 hover:text-[#A89F8A] transition-colors">
-                                Filtrləri təmizlə
+                                {t('news_page.empty.reset')}
                             </button>
                         </motion.div>
                     )}
