@@ -91,7 +91,7 @@ const GalleryPage = () => {
 
             {/* --- COOL HEADER --- */}
             <header className="sticky top-0 z-40 border-b border-white/10 bg-[#050505]/80 backdrop-blur-xl">
-                <div className="max-w-[1800px] mx-auto px-6 py-6">
+                <div className="max-w-[1500px] mx-auto px-6 py-6">
                     <div className="flex items-end justify-between">
                         <div>
                             <motion.div
@@ -139,7 +139,7 @@ const GalleryPage = () => {
             </header>
 
             {/* --- CONTACT SHEET GRID --- */}
-            <main className="max-w-[1800px] mx-auto px-6 py-12">
+            <main className="max-w-[1500px] mx-auto px-6 py-12">
                 <motion.div
                     layout
                     className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-[1px] bg-white/5 border border-white/5"
