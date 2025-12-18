@@ -7,6 +7,7 @@ import CareerPage from "./Features/Pages/Career";
 import MediaPage from "./Features/Pages/Media";
 import HomePage from "./Features/Pages/Home";
 import NewsDetail from "./Features/Pages/News/NewsDetail";
+import PrivacyPolicy from "./Features/Pages/PrivacyPolicy";
 
 export const router = createBrowserRouter([
     {
@@ -42,6 +43,10 @@ export const router = createBrowserRouter([
                 path: '/news/:slug',
                 element: <NewsDetail />,
             },
+            {
+                path: 'privacy-policy',
+                element: <PrivacyPolicy />,
+            }
 
         ]
     }

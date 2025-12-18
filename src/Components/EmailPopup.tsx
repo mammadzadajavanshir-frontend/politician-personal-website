@@ -1,146 +1,192 @@
 import { useState, useEffect } from "react";
 import { collection, addDoc } from "firebase/firestore";
-import { db } from "../firebase";
-
+import { db } from "../firebase"; // Ensure this path is correct
 
 const EmailPopup = () => {
-  const [open, setOpen] = useState(false); 
+  const [isOpen, setIsOpen] = useState(false);
   const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-  const [error, setError] = useState("");
+  const [agreed, setAgreed] = useState(false); // Compliance State
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
-    const timer = setTimeout(() => setOpen(true), 9000); 
-    return () => clearTimeout(timer);
+    // 1. Check if user has already subscribed
+    const hasSubscribed = localStorage.getItem("newsletter_subscribed");
+
+    // 2. If NOT subscribed, show popup after delay
+    if (!hasSubscribed) {
+      const timer = setTimeout(() => {
+        setIsOpen(true);
+      }, 8000); // 8 seconds delay
+      return () => clearTimeout(timer);
+    }
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError("");
+    setErrorMessage("");
 
+    // Validation
     if (!email) {
-      setError("Введите email");
+      setErrorMessage("Please enter your email.");
+      return;
+    }
+    if (!agreed) {
+      setErrorMessage("You must agree to the privacy policy.");
       return;
     }
 
+    setStatus("loading");
+
     try {
-      await addDoc(collection(db, "emails"), { email, createdAt: new Date() });
-      setSubmitted(true);
-      setTimeout(() => setOpen(false), 1500);
+      // Add to Firebase
+      await addDoc(collection(db, "emails"), {
+        email,
+        agreedToPolicy: true,
+        source: window.location.hostname,
+        createdAt: new Date()
+      });
+
+      // Success Sequence
+      setStatus("success");
+
+      // IMPORTANT: Save to local storage so it never shows again
+      localStorage.setItem("newsletter_subscribed", "true");
+
+      // Close automatically after 2 seconds
+      setTimeout(() => {
+        setIsOpen(false);
+      }, 2500);
+
     } catch (err) {
       console.error(err);
-      setError("Ошибка отправки. Попробуйте снова.");
+      setStatus("error");
+      setErrorMessage("Something went wrong. Please try again.");
     }
   };
 
-  if (!open) return null;
+  const handleClose = () => {
+    setIsOpen(false);
+    // Optional: If you want to snooze it for a session even if they didn't subscribe
+    // sessionStorage.setItem("newsletter_snoozed", "true"); 
+  };
+
+  if (!isOpen && status !== "success") return null;
 
   return (
-  <div
-  className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-[9999] px-4"
-  onClick={() => setOpen(false)}
->
-  <div
-    className="bg-white p-8 rounded-2xl w-full max-w-md text-center shadow-2xl transform transition-all duration-300 ease-out scale-100"
-    onClick={(e) => e.stopPropagation()}
-  >
-    {!submitted ? (
-      <>
-        <div className="mb-6">
-          <div className="w-16 h-16 bg-linear-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
-            <svg
-              className="w-8 h-8 text-white"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-              />
-            </svg>
-          </div>
-          <h2 className="text-2xl font-bold text-gray-800 mb-2">
-            Subscribe to Our Newsletter
-          </h2>
-          <p className="text-sm text-gray-600">
-            Get the latest news and updates delivered to your inbox
-          </p>
+    <div
+      className={`fixed inset-0 z-[9999] flex items-center justify-center px-4 transition-all duration-500 ${isOpen ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
+        }`}
+    >
+      {/* Backdrop with Blur */}
+      <div
+        className="absolute inset-0 bg-gray-900/40 backdrop-blur-sm transition-opacity"
+        onClick={handleClose}
+      />
+
+      {/* Card */}
+      <div className={`relative bg-white w-full max-w-[420px] rounded-2xl shadow-2xl overflow-hidden transform transition-all duration-500 cubic-bezier(0.16, 1, 0.3, 1) ${isOpen ? "translate-y-0 scale-100" : "translate-y-8 scale-95"
+        }`}>
+
+        {/* Top Decorative Bar */}
+        <div className="h-2 w-full bg-gradient-to-r from-blue-600 to-indigo-600"></div>
+
+        <div className="p-8">
+          {status === "success" ? (
+            // --- SUCCESS STATE ---
+            <div className="text-center py-6 animate-fadeIn">
+              <div className="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                ✓
+              </div>
+              <h3 className="text-2xl font-bold text-gray-800 mb-2">You're on the list!</h3>
+              <p className="text-gray-500 text-sm">
+                Thank you for subscribing. We won't bug you again.
+              </p>
+            </div>
+          ) : (
+            // --- FORM STATE ---
+            <>
+              <div className="text-center mb-6">
+                <h2 className="text-2xl font-bold text-gray-900 tracking-tight mb-2">
+                  Join the Inner Circle
+                </h2>
+                <p className="text-gray-500 text-sm leading-relaxed">
+                  Get exclusive updates and insights. No spam, ever.
+                </p>
+              </div>
+
+              <form onSubmit={handleSubmit} className="space-y-4">
+                {/* Email Input */}
+                <div className="relative group">
+                  <input
+                    type="email"
+                    placeholder="name@company.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    disabled={status === "loading"}
+                    className="w-full bg-gray-50 border border-gray-200 text-gray-900 text-sm rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent block w-full p-3 transition-all outline-none"
+                    required
+                  />
+                </div>
+
+                {/* Legal / Privacy Checkbox (CRITICAL FOR NOT GETTING SUED) */}
+                <div className="flex items-start gap-3">
+                  <div className="flex items-center h-5">
+                    <input
+                      id="agreement"
+                      type="checkbox"
+                      checked={agreed}
+                      onChange={(e) => setAgreed(e.target.checked)}
+                      className="w-4 h-4 border border-gray-300 rounded bg-gray-50 focus:ring-3 focus:ring-blue-300 cursor-pointer"
+                    />
+                  </div>
+                  <label htmlFor="agreement" className="text-xs text-gray-500 text-left leading-snug select-none cursor-pointer">
+                    I agree to the <a href="/privacy-policy" className="text-blue-600 hover:underline">Privacy Policy</a> and consent to receive updates.
+                  </label>
+                </div>
+
+                {/* Error Message */}
+                {errorMessage && (
+                  <p className="text-red-500 text-xs text-center font-medium animate-pulse">
+                    {errorMessage}
+                  </p>
+                )}
+
+                {/* Submit Button */}
+                <button
+                  type="submit"
+                  disabled={status === "loading" || !agreed}
+                  className={`w-full text-white font-medium rounded-lg text-sm px-5 py-3 text-center transition-all duration-300 shadow-md ${agreed
+                      ? "bg-gradient-to-r from-blue-600 to-indigo-600 hover:shadow-lg hover:scale-[1.01]"
+                      : "bg-gray-300 cursor-not-allowed"
+                    }`}
+                >
+                  {status === "loading" ? (
+                    <span className="flex items-center justify-center gap-2">
+                      <svg className="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                      </svg>
+                      Processing...
+                    </span>
+                  ) : (
+                    "Subscribe Now"
+                  )}
+                </button>
+              </form>
+
+              {/* Dismiss Button */}
+              <button
+                onClick={handleClose}
+                className="w-full mt-4 text-xs text-gray-400 hover:text-gray-600 transition-colors"
+              >
+                No thanks, I'll browse silently
+              </button>
+            </>
+          )}
         </div>
-
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          <div className="relative">
-            <input
-              type="email"
-              placeholder="example@email.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full border-2 border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all"
-              required
-            />
-          </div>
-          <button
-            type="submit"
-            className="bg-linear-to-r from-blue-500 to-blue-600 text-white font-semibold py-3 rounded-lg hover:from-blue-600 hover:to-blue-700 transform hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg hover:shadow-xl"
-          >
-            Subscribe
-          </button>
-          
-          <p className="text-xs text-gray-500 text-left leading-relaxed">
-            By subscribing, you agree to receive marketing emails from us. You can unsubscribe at any time. View our{' '}
-            <a  className="text-blue-500 hover:text-blue-600 underline">
-              Privacy Policy
-            </a>
-            .
-          </p>
-        </form>
-
-        {error && (
-          <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-lg">
-            <p className="text-red-600 text-sm font-medium">{error}</p>
-          </div>
-        )}
-
-        <button
-          onClick={() => setOpen(false)}
-          className="mt-4 text-sm text-gray-500 hover:text-gray-700 transition"
-        >
-          Maybe later
-        </button>
-      </>
-    ) : (
-      <div className="py-4">
-        <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-          <svg
-            className="w-8 h-8 text-green-600"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M5 13l4 4L19 7"
-            />
-          </svg>
-        </div>
-        <h3 className="text-xl font-bold text-gray-800 mb-2">Success!</h3>
-        <p className="text-gray-600 mb-6">
-          Thank you for subscribing! Check your inbox.
-        </p>
-        <button
-          onClick={() => setOpen(false)}
-          className="bg-gray-100 text-gray-700 font-medium px-6 py-2 rounded-lg hover:bg-gray-200 transition"
-        >
-          Close
-        </button>
       </div>
-    )}
-  </div>
-</div>
+    </div>
   );
 };
 

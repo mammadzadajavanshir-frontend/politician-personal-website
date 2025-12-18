@@ -7,72 +7,61 @@ interface LoadingIntroProps {
 }
 
 const LoadingIntro: React.FC<LoadingIntroProps> = ({ onComplete }) => {
-  const [isVisible, setIsVisible] = useState(true);
-  const [fadeOut, setFadeOut] = useState(false);
+  // 'exiting' state triggers the fade-out animation
+  const [isExiting, setIsExiting] = useState(false);
   const text = "Razi Nurullayev";
 
   useEffect(() => {
+    // Show content for 2.2 seconds, then start exit
     const timer = setTimeout(() => {
-      handleComplete();
-    }, 2200); 
+      setIsExiting(true);
+    }, 2200);
 
     return () => clearTimeout(timer);
   }, []);
 
-  const handleComplete = () => {
-    setFadeOut(true);
-    setTimeout(() => {
-      setIsVisible(false);
+  // Wait for exit animation (0.8s) to finish before unmounting
+  const handleAnimationEnd = () => {
+    if (isExiting) {
       onComplete?.();
-    }, 600);
+    }
   };
-
-  if (!isVisible) return null;
 
   return (
     <div
-      className={`fixed inset-0 bg-linear-to-br from-white to-gray-100 flex flex-col items-center justify-center z-9999 transition-opacity duration-600 cursor-pointer px-4 ${
-        fadeOut ? 'opacity-0' : 'opacity-100'
+      className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#f8f9fa] transition-all duration-800 ease-in-out ${
+        isExiting ? 'intro-exit' : ''
       }`}
-      onClick={handleComplete}
+      onTransitionEnd={handleAnimationEnd}
     >
-     
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {Array.from({ length: 50 }).map((_, i) => (
-          <div
-            key={i}
-            className="particle absolute w-[3px] h-[3px] bg-gray-400/30 rounded-full"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 1.5}s`, 
-              animationDuration: `${2 + Math.random() * 1.5}s`, 
-            }}
-          />
-        ))}
+      {/* Container for vertical spacing */}
+      <div className={`flex flex-col items-center space-y-8 ${isExiting ? 'content-exit' : ''}`}>
+        
+        {/* Text Section */}
+        <h1 className="font-tangerine text-6xl md:text-8xl font-bold tracking-wide text-gray-800 relative z-10 text-center px-4 leading-tight">
+          {text.split("").map((char, i) => (
+            <span
+              key={i}
+              className="premium-char inline-block"
+              style={{ '--i': i } as React.CSSProperties} // Pass index to CSS
+            >
+              {char === " " ? "\u00A0" : char}
+            </span>
+          ))}
+        </h1>
+
+        {/* Separator Line */}
+        <div className="premium-line h-[1px] bg-gray-300 w-0"></div>
+
+        {/* Logo Section */}
+        <div className="premium-logo-wrapper overflow-hidden">
+            <img
+            src={logo}
+            alt="Logo"
+            className="premium-logo w-48 md:w-64 h-auto object-contain opacity-0"
+            />
+        </div>
       </div>
-
-     
-      <div className="relative z-10 text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-wider font-dancing text-center">
-        {text.split("").map((char, i) => (
-          <span
-            key={i}
-            className="name-char inline-block"
-            style={{
-              animationDelay: `${i * 0.05}s`, 
-            }}
-          >
-            {char === " " ? "\u00A0" : char}
-          </span>
-        ))}
-      </div>
-
-
-      <img
-        src={logo}
-        alt="Logo"
-        className="logo-float mt-8 sm:mt-10 md:mt-12 w-64 sm:w-72 md:w-80 lg:w-96 xl:w-md h-auto"
-      />
     </div>
   );
 };
