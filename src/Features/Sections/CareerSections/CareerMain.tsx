@@ -339,7 +339,7 @@ const CareerPage = () => {
                             {accomplishments.map((item, index) => (
                                 <SwiperSlide key={index} className="w-[340px] md:w-[420px]">
                                     <motion.div
-                                        whileHover={{ scale: 1.05, rotateY: 5 }}
+                                        whileHover={{ scale: 1.02, rotateY: 5 }}
                                         transition={{ type: "spring", stiffness: 300, damping: 20 }}
                                         className="relative h-full  rounded-3xl p-16  flex flex-col   overflow-hidden group"
                                         style={{

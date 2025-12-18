@@ -2,30 +2,37 @@ import { useState } from "react"
 import { Link } from "react-router"
 import { NavbarItem } from "../../Constants/NavbarItem"
 import type { NavbarItems } from "../../Types/Global"
+import LanguageSwitcher from "../../Features/Components/LanguageSwitcher"
 
 const Header = () => {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
     return (
         <header className="bg-gradient-to-br from-blue-950 via-blue-900 to-blue-950 shadow-lg">
-            <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center h-24">
-                    {/* Logo section */}
-                    <Link to="/" className="flex items-center space-x-3 sm:space-x-4 group z-10">
-                        <h1 className="text-5xl sm:text-6xl text-white  tracking-tight transition-opacity duration-300 group-hover:opacity-80" style={{ fontFamily: 'birthstone, serif' }}>
-                            Razi Nurullayev
-                        </h1>
+                    <div className="flex justify-between items-center space-x-4">
+                        <Link to="/" className="flex items-center space-x-3 sm:space-x-4 group z-10">
+                            <h1 className="text-5xl sm:text-6xl text-white  tracking-tight transition-opacity duration-300 group-hover:opacity-80" style={{ fontFamily: 'birthstone, serif' }}>
+                                Razi Nurullayev
+                            </h1>
 
-                        <div className="hidden sm:block h-8 w-px bg-white/20"></div>
+                            <div className="hidden sm:block h-8 w-px bg-white/20"></div>
 
-                        <div className="bg-white/10 backdrop-blur-sm p-1.5 sm:p-2 rounded-lg transition-all duration-300 group-hover:bg-white/20" >
-                            <img
-                                className="w-8 h-8 sm:w-12 sm:h-12 object-contain"
-                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Milli_C%C9%99bh%C9%99_Partiyas%C4%B1n%C4%B1n_loqosu.svg/1200px-Milli_C%C9%99bh%C9%99_Partiyas%C4%B1n%C4%B1n_loqosu.svg.png"
-                                alt="Party Logo"
-                            />
-                        </div>
-                    </Link>
+                            <div className="bg-white/10 backdrop-blur-sm p-1.5 sm:p-2 rounded-lg transition-all duration-300 group-hover:bg-white/20" >
+                                <img
+                                    className="w-0 h-0 sm:w-12 sm:h-12 object-contain"
+                                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Milli_C%C9%99bh%C9%99_Partiyas%C4%B1n%C4%B1n_loqosu.svg/1200px-Milli_C%C9%99bh%C9%99_Partiyas%C4%B1n%C4%B1n_loqosu.svg.png"
+                                    alt="Party Logo"
+                                />
+                            </div>
+
+
+                        </Link>
+
+                        <LanguageSwitcher />
+                    </div>
+
 
                     {/* Desktop Navigation */}
                     <nav className="hidden md:block">
@@ -39,10 +46,14 @@ const Header = () => {
                                     >
                                         {item.name}
                                     </Link>
+
                                 </li>
+
                             ))}
                         </ul>
+
                     </nav>
+
 
                     {/* Animated Hamburger Menu Button */}
                     <button
