@@ -81,7 +81,7 @@ const GalleryPage = () => {
     if (loading) {
         return (
             <div className="min-h-screen bg-[#050505] flex items-center justify-center">
-                <div className="w-px h-24 bg-gradient-to-b from-transparent via-white to-transparent animate-pulse"></div>
+                <div className="w-px h-24 bg-linear-to-b from-transparent via-white to-transparent animate-pulse"></div>
             </div>
         );
     }
@@ -130,7 +130,7 @@ const GalleryPage = () => {
                             >
                                 {cat}
                                 {filter === cat && (
-                                    <motion.div layoutId="activeTab" className="absolute -bottom-2 left-0 right-0 h-[1px] bg-white" />
+                                    <motion.div layoutId="activeTab" className="absolute -bottom-2 left-0 right-0 h-px bg-white" />
                                 )}
                             </button>
                         ))}
@@ -142,7 +142,7 @@ const GalleryPage = () => {
             <main className="max-w-[1800px] mx-auto px-6 py-12">
                 <motion.div
                     layout
-                    className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-[1px] bg-white/5 border border-white/5"
+                    className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-px bg-white/5 border border-white/5"
                 >
                     <AnimatePresence>
                         {filteredImages.map((item, index) => (
@@ -158,7 +158,7 @@ const GalleryPage = () => {
                                     src={urlFor(item.image).width(600).height(600).url()}
                                     alt={item.title}
                                     loading="lazy"
-                                    className="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-[cubic-bezier(0.25,0.4,0.25,1)]"
+                                    className="w-full h-full object-cover grayscale-20 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-[cubic-bezier(0.25,0.4,0.25,1)]"
                                 />
 
                                 {/* Sharp Overlay */}

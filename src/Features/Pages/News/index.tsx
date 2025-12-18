@@ -15,16 +15,6 @@ const query = `
 const normalize = (text: string) => text.toLowerCase().replace(/ə/g, 'e').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ğ/g, 'g').replace(/ç/g, 'c').replace(/ş/g, 's');
 
 // --- Animation Variants ---
-const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    show: {
-        opacity: 1,
-        transition: {
-            staggerChildren: 0.1,
-            delayChildren: 0.1,
-        }
-    }
-};
 
 const cardVariants: Variants = {
     hidden: { opacity: 0, y: 20 },
@@ -118,7 +108,7 @@ const NewsPage = () => {
                                 className={`text-sm uppercase tracking-widest transition-all relative ${!activeTag ? 'text-[#1A1A1A] font-bold' : 'text-[#999999] hover:text-[#595959]'}`}
                             >
                                 All
-                                {!activeTag && <motion.div layoutId="underline" className="absolute -bottom-2 left-0 right-0 h-[2px] bg-[#1A1A1A]" />}
+                                {!activeTag && <motion.div layoutId="underline" className="absolute -bottom-2 left-0 right-0 h-0.5 bg-[#1A1A1A]" />}
                             </button>
                             {allTags.map(tag => (
                                 <button
@@ -127,7 +117,7 @@ const NewsPage = () => {
                                     className={`text-sm uppercase tracking-widest transition-all relative ${activeTag === tag ? 'text-[#1A1A1A] font-bold' : 'text-[#999999] hover:text-[#595959]'}`}
                                 >
                                     #{tag}
-                                    {activeTag === tag && <motion.div layoutId="underline" className="absolute -bottom-2 left-0 right-0 h-[2px] bg-[#1A1A1A]" />}
+                                    {activeTag === tag && <motion.div layoutId="underline" className="absolute -bottom-2 left-0 right-0 h-0.5 bg-[#1A1A1A]" />}
                                 </button>
                             ))}
                         </div>
@@ -156,7 +146,7 @@ const NewsPage = () => {
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
                             {Array.from({ length: 6 }).map((_, i) => (
                                 <div key={i} className="animate-pulse">
-                                    <div className="bg-[#E5E2D9] aspect-[4/3] w-full mb-6"></div>
+                                    <div className="bg-[#E5E2D9] aspect-4/3 w-full mb-6"></div>
                                     <div className="h-4 bg-[#E5E2D9] w-1/4 mb-4"></div>
                                     <div className="h-8 bg-[#E5E2D9] w-3/4 mb-2"></div>
                                 </div>
@@ -178,12 +168,12 @@ const NewsPage = () => {
                                         exit="exit"
                                     >
                                         <Link to={`/news/${item.slug.current}`} className="group block h-full">
-                                            <div className="relative aspect-[4/3] overflow-hidden bg-[#E5E2D9] mb-8 border-b border-[#1A1A1A]/10 group-hover:border-[#1A1A1A] transition-colors duration-500">
+                                            <div className="relative aspect-4/3 overflow-hidden bg-[#E5E2D9] mb-8 border-b border-[#1A1A1A]/10 group-hover:border-[#1A1A1A] transition-colors duration-500">
                                                 {item.mainImage && (
                                                     <img
                                                         src={urlFor(item.mainImage).width(800).height(600).url()}
                                                         alt={item.title}
-                                                        className="absolute inset-0 w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000 ease-[cubic-bezier(0.25,0.4,0.25,1)]"
+                                                        className="absolute inset-0 w-full h-full object-cover grayscale-20 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000 ease-[cubic-bezier(0.25,0.4,0.25,1)]"
                                                     />
                                                 )}
                                                 <div className="absolute inset-0 border-2 border-transparent group-hover:border-[#1A1A1A] transition-colors duration-500 z-10 pointer-events-none"></div>

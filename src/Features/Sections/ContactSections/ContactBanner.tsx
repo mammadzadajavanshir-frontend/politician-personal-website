@@ -2,7 +2,7 @@
 
 const ContactBanner = () => {
   return (
-     <div className="bg-gradient-to-br from-blue-950 via-blue-900 to-blue-950 text-white py-20 overflow-hidden">
+     <div className="bg-linear-to-br from-blue-950 via-blue-900 to-blue-950 text-white py-20 overflow-hidden">
   <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div className="text-center space-y-6">
 

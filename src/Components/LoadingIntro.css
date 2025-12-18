@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Tangerine:wght@700&display=swap');
 
 .font-dancing {
@@ -38,7 +39,6 @@
   }
 }
 
-
 @keyframes logoFloatUp {
   0% {
     opacity: 0;
@@ -60,20 +60,19 @@
 }
 
 .particle {
-  animation: float 3s infinite;
+  animation: float 2.5s infinite; 
 }
 
 .name-char {
   opacity: 0;
-  animation: fadeInUp 0.4s forwards, shimmer 1.5s ease-in-out;
+  animation: fadeInUp 0.3s forwards, shimmer 1.2s ease-in-out;
   text-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
 }
-
 
 .logo-float {
   opacity: 0;
   filter: drop-shadow(0 0 20px rgba(0, 0, 0, 0.1));
-  animation: logoFloatUp 1s ease-out 1.8s forwards;
+  animation: logoFloatUp 0.8s ease-out 1.2s forwards; 
 }
 
 .tangerine-bold {

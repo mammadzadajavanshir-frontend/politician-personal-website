@@ -14,7 +14,7 @@ const LoadingIntro: React.FC<LoadingIntroProps> = ({ onComplete }) => {
   useEffect(() => {
     const timer = setTimeout(() => {
       handleComplete();
-    }, 3000);
+    }, 2200); 
 
     return () => clearTimeout(timer);
   }, []);
@@ -24,14 +24,14 @@ const LoadingIntro: React.FC<LoadingIntroProps> = ({ onComplete }) => {
     setTimeout(() => {
       setIsVisible(false);
       onComplete?.();
-    }, 800);
+    }, 600);
   };
 
   if (!isVisible) return null;
 
   return (
     <div
-      className={`fixed inset-0 bg-gradient-to-br from-white to-gray-100 flex flex-col items-center justify-center z-[9999] transition-opacity duration-800 cursor-pointer px-4 ${
+      className={`fixed inset-0 bg-linear-to-br from-white to-gray-100 flex flex-col items-center justify-center z-9999 transition-opacity duration-600 cursor-pointer px-4 ${
         fadeOut ? 'opacity-0' : 'opacity-100'
       }`}
       onClick={handleComplete}
@@ -45,8 +45,8 @@ const LoadingIntro: React.FC<LoadingIntroProps> = ({ onComplete }) => {
             style={{
               left: `${Math.random() * 100}%`,
               top: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 2}s`,
-              animationDuration: `${3 + Math.random() * 2}s`,
+              animationDelay: `${Math.random() * 1.5}s`, 
+              animationDuration: `${2 + Math.random() * 1.5}s`, 
             }}
           />
         ))}
@@ -59,7 +59,7 @@ const LoadingIntro: React.FC<LoadingIntroProps> = ({ onComplete }) => {
             key={i}
             className="name-char inline-block"
             style={{
-              animationDelay: `${i * 0.08}s`,
+              animationDelay: `${i * 0.05}s`, 
             }}
           >
             {char === " " ? "\u00A0" : char}
@@ -71,7 +71,7 @@ const LoadingIntro: React.FC<LoadingIntroProps> = ({ onComplete }) => {
       <img
         src={logo}
         alt="Logo"
-        className="logo-float mt-8 sm:mt-10 md:mt-12 w-64 sm:w-72 md:w-80 lg:w-96 xl:w-[28rem] h-auto"
+        className="logo-float mt-8 sm:mt-10 md:mt-12 w-64 sm:w-72 md:w-80 lg:w-96 xl:w-md h-auto"
       />
     </div>
   );

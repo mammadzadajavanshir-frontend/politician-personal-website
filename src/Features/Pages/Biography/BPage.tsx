@@ -1,214 +1,4 @@
-// import React, { useEffect, useRef, useState } from 'react';
 
-// interface TimelineItem {
-//   year: string;
-//   description: string;
-// }
-
-// interface Award {
-//   year: string;
-//   title: string;
-// }
-
-// const BPage: React.FC = () => {
-//   const [visibleSections, setVisibleSections] = useState<Set<number>>(new Set());
-//   const sectionRefs = useRef<(HTMLDivElement | null)[]>([]);
-
-//   useEffect(() => {
-//     const observer = new IntersectionObserver(
-//       (entries) => {
-//         entries.forEach((entry) => {
-//           if (entry.isIntersecting) {
-//             const index = sectionRefs.current.indexOf(entry.target as HTMLDivElement);
-//             if (index !== -1) {
-//               setVisibleSections((prev) => new Set(prev).add(index));
-//             }
-//           }
-//         });
-//       },
-//       { threshold: 0.1 }
-//     );
-
-//     sectionRefs.current.forEach((ref) => {
-//       if (ref) observer.observe(ref);
-//     });
-
-//     return () => observer.disconnect();
-//   }, []);
-
-
-
-
-
-//   const ImagePlaceholder: React.FC<{ text: string }> = ({ text }) => (
-//     <div className="w-full h-96 bg-gradient-to-br from-purple-100 to-indigo-100 rounded-lg flex items-center justify-center my-8 border-2 border-dashed border-purple-400">
-//       <span className="text-xl text-purple-600">📸 {text}</span>
-//     </div>
-//   );
-
-//   const Timeline: React.FC<{ items: TimelineItem[] }> = ({ items }) => (
-//     <div className="relative pl-8 border-l-4 border-purple-500 my-8">
-//       {items.map((item, idx) => (
-//         <div key={idx} className="mb-8 relative">
-//           <div className="absolute -left-10 top-0 w-4 h-4 bg-purple-500 rounded-full border-4 border-white shadow-lg" />
-//           <p className="text-justify">
-//             <strong className="text-purple-600 text-lg">{item.year}:</strong> {item.description}
-//           </p>
-//         </div>
-//       ))}
-//     </div>
-//   );
-
-//   const AwardCard: React.FC<{ award: Award }> = ({ award }) => (
-//     <div className="bg-gradient-to-br from-purple-50 to-indigo-50 p-5 rounded-lg border-l-4 border-purple-500">
-//       <strong className="text-purple-600 block mb-2">{award.year}</strong>
-//       <p className="text-gray-700">{award.title}</p>
-//     </div>
-//   );
-
-//   return (
-//     <div className="min-h-screen bg-gray-50">
-
-
-//       <div className="max-w-4xl mx-auto px-5 py-10">
-//         {/* Section 1: Early Life */}
-//         <div
-
-//           >
-//           <h2 className="text-3xl font-bold text-purple-600 mb-5 pb-3 border-b-4 border-purple-600">
-//             İlk Həyatı və Təhsili
-//           </h2>
-//           <p className="mb-4 text-justify leading-relaxed">
-//            Razi  Nurullayev — 1 aprel 1971-ci ildə İmişli rayonunun Xəlfəli kəndində anadan olmuş Azərbaycan siyasətçisidir
-//           </p>
-
-//           <img className='w-full h-auto rounded-xl mb-6' src="https://scontent.fgyd20-2.fna.fbcdn.net/v/t39.30808-6/480299955_1183110076544327_7830141918939167180_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=833d8c&_nc_ohc=liN8AC2jkj0Q7kNvwHdkInN&_nc_oc=AdnPRGer0BsLyjEgtnqAqOrjy4NsAEDcMU7EHtpDjgL8FO4lImuiTgpk8dBwMMJcgos&_nc_zt=23&_nc_ht=scontent.fgyd20-2.fna&_nc_gid=3mywx-kFsTH9c3ALVbHpag&oh=00_AfkJ0hxcW5f0R9mFJ73Xmbn6jjswvUgcsp2DaDQJz_AJ5w&oe=694766C4" alt="" />
-
-//           <p className="mb-4 text-justify leading-relaxed">
-//            1978–1988 — İmişli rayonu Xəlfəli kənd orta məktəbi
-//           </p>
-
-//           <p className="mb-4 text-justify leading-relaxed">
-//             1992–1997 — Azərbaycan Dillər Universiteti (ingilis-fransız dilləri fakültəsi)
-//           </p>
-
-//           <p className="mb-4 text-justify leading-relaxed">
-//             2000–2005 — Cənubi-Rusiya Humanitar İnstitutu, hüquq fakültəsi
-//           </p>
-
-//           <p className=" mb-4 text-justify leading-relaxed">
-//           2004 — Kanada, Montrealdə John Abbott College-də Beynəlxalq İnsan Hüquqları üzrə təlim. 
-//           </p>
-//            <p className="text-justify mb-4 leading-relaxed">
-//           2009 — ABŞ, Kolumbiya Universiteti, Beynəlxalq və Dövlət Siyasəti Məktəbi kursu
-//           </p>
-//            <p className="text-justify leading-relaxed">
-//           Dillər: Azərbaycan, rus, ingilis, fransız və türk dillərini bilir
-//           </p>
-//         </div>
-
-//         {/* Section 2: Cultural Activity */}
-//         <div
-//           ref={(el) => { sectionRefs.current[1] = el; }}
-//           className={`bg-white my-10 p-10 rounded-xl shadow-lg transition-all duration-700 delay-200 ${
-//             visibleSections.has(1) ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-//           }`}
-//         >
-//           <h2 className="text-3xl font-bold text-purple-600 mb-5 pb-3 border-b-4 border-purple-600">
-//             Əmək və Mədəni Fəaliyyət
-//           </h2>
-
-//           <p className="mb-4 text-justify leading-relaxed">
-//          “ÇAĞ” qəzetində beynəlxalq siyasət, mədəniyyət və inkişaf mövzularında yazılar yazıb və xarici qəzetlərdən tərcümələr edib.
-//           </p>
-
-//           <p className="mb-4 text-justify leading-relaxed">
-//            VIP xidmət üzrə iş: “Hyatt Regency” hotelində çalışıb; müxtəlif şirkətlərdə tərcüməçi və menecer köməkçisi kimi fəaliyyət göstərib.
-//           </p>
-
-//           <p className="mb-4 text-justify leading-relaxed">
-//             Azərbaycan Dillər Universitetində ingilis dili üzrə mühazirələr deyib və AMEA institularında elmi işçi olub.
-//           </p>
-
-//          <img className='w-full h-auto rounded-xl shadow-md' src="https://scontent.fgyd20-2.fna.fbcdn.net/v/t39.30808-6/482255275_1199068404948494_6129458724718437975_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=108&ccb=1-7&_nc_sid=833d8c&_nc_ohc=yCJZxvCTg_8Q7kNvwGNW312&_nc_oc=AdkiD5e5Xdt9kT5KsdVvGvxmTUm649z2RchIdFAI0j9C3TCH9sLUNxUH3eB6ttWQeg0&_nc_zt=23&_nc_ht=scontent.fgyd20-2.fna&_nc_gid=vkOAPjq9awkfzpRLcbSHcA&oh=00_Afks2WHTZNPJ_GjJXo7LsIgvl28-KtyT81MN31W-puLgEg&oe=69479FBA" alt="" />
-//         </div>
-
-//         {/* Section 3: Sports Activity */}
-//         <h2 className="text-3xl font-bold text-purple-600 mb-5 pb-3 border-b-4 border-purple-600">
-//   İctimai Fəaliyyət
-// </h2>
-
-// <p className="mb-4 text-justify leading-relaxed">
-//   Razi Nurullayev uzun illər ərzində vətəndaş cəmiyyəti institutlarında, ictimai birliklərdə
-//   və siyasi platformalarda fəal iştirak etmişdir. O, ictimai maarifləndirmə, sosial ədalət,
-//   insan hüquqları və demokratik inkişaf mövzularında çıxışlar edib.
-// </p>
-
-// <p className="mb-4 text-justify leading-relaxed">
-//   Müxtəlif regionlarda vətəndaşlarla görüşlər keçirərək onların problemlərini dinləmiş,
-//   sosial məsələlərin parlament səviyyəsində qaldırılmasına təşəbbüs göstərmişdir.
-// </p>
-
-// <ImagePlaceholder text="Razi Nurullayev vətəndaşlarla görüş zamanı" />
-
-
-//        <h2 className="text-3xl font-bold text-purple-600 mb-5 pb-3 border-b-4 border-purple-600">
-//   Siyasi Fəaliyyət
-// </h2>
-
-// <p className="mb-4 text-justify leading-relaxed">
-//   Razi Nurullayev Azərbaycan siyasətində müxalifət fəaliyyəti ilə tanınmışdır.
-//   O, uzun müddət Azərbaycan Xalq Cəbhəsi Partiyasında rəhbər vəzifələrdə çalışmış,
-//   xarici əlaqələr üzrə sədr müavini olmuşdur.
-// </p>
-
-// <p className="mb-4 text-justify leading-relaxed">
-//   2015-ci ildə Milli Cəbhə Partiyasını təsis etmiş və partiyanın sədri seçilmişdir.
-//   2020-ci ildən etibarən Azərbaycan Respublikası Milli Məclisinin deputatıdır
-//   (79 saylı İmişli seçki dairəsi).
-// </p>
-
-
-
-// <ImagePlaceholder text="Razi Nurullayev Milli Məclisdə" />
-
-//        <h2 className="text-3xl font-bold text-purple-600 mb-5 pb-3 border-b-4 border-purple-600">
-//   Mükafatlar və Təltiflər
-// </h2>
-
-// <p className="mb-4 text-justify leading-relaxed">
-//   Razi Nurullayev Azərbaycan Respublikasında ictimai-siyasi fəaliyyətinə görə
-//   “Heydər Əliyevin 100 illiyi (1923–2023)” yubiley medalı ilə təltif edilmişdir.
-// </p>
-
-// <ImagePlaceholder text="Rəsmi təltif mərasimi" />
-
-
-//         <h2 className="text-3xl font-bold text-purple-600 mb-5 pb-3 border-b-4 border-purple-600">
-//   Ailə
-// </h2>
-
-// <p className="mb-4 text-justify leading-relaxed">
-//   Razi Nurullayev ailəlidir və iki övladı var. Şəxsi həyatını ictimai fəaliyyətdən
-//   kənarda saxlamağa üstünlük verir.
-// </p>
-
-// <ImagePlaceholder text="Razi Nurullayev – şəxsi həyat (rəsmi olmayan şəkil istifadə olunmur)" />
-
-//       </div>
-
-//       {/* Footer */}
-//       <footer className="bg-gray-800 text-white text-center py-8 mt-16">
-//         <p className="mb-2">&copy; 2024 Mehriban Əliyeva Bioqrafiyası</p>
-//         <p>Azərbaycan Respublikasının Birinci vitse-prezidenti</p>
-//       </footer>
-//     </div>
-//   );
-// };
-
-// export default BPage;
-
-// BiographyPage/BPage.tsx
 
 import React, { useEffect, useRef, useState } from 'react';
 
@@ -241,7 +31,7 @@ const BPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-        {/* Quick Info Cards */}
+    
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 -mt-12 sm:-mt-16 mb-8 sm:mb-12 relative z-10">
           <div className="bg-white rounded-xl shadow-lg p-4 sm:p-6 border-t-4 border-[#0f1d3d] hover:shadow-xl transition-shadow">
             <div className="text-2xl sm:text-3xl font-bold text-gray-900">1971</div>
@@ -257,7 +47,7 @@ const BPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Biography Section */}
+      
         <div
           ref={(el) => { sectionRefs.current[0] = el; }}
           className={`bg-white rounded-2xl shadow-xl p-6 sm:p-8 lg:p-12 mb-6 sm:mb-8 border border-gray-100 transition-all duration-700 ${visibleSections.has(0) ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
@@ -280,8 +70,8 @@ const BPage: React.FC = () => {
               />
             </div>
 
-            {/* Education Timeline */}
-            <div className="bg-gradient-to-r from-blue-50 to-gray-50 rounded-xl p-4 sm:p-6 my-6 sm:my-8">
+          
+            <div className="bg-linear-to-r from-blue-50 to-gray-50 rounded-xl p-4 sm:p-6 my-6 sm:my-8">
               <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4 sm:mb-6 flex items-center gap-2">
                 <div className="w-1 h-5 sm:h-6 bg-[#0f1d3d] rounded"></div>
                 Təhsil Mərhələləri
@@ -289,27 +79,27 @@ const BPage: React.FC = () => {
 
               <div className="space-y-3 sm:space-y-4">
                 <div className="flex flex-col sm:flex-row gap-2 sm:gap-4">
-                  <div className="flex-shrink-0 sm:w-24 font-bold text-[#0f1d3d]">1978–1988</div>
+                  <div className="shrink-0 sm:w-24 font-bold text-[#0f1d3d]">1978–1988</div>
                   <div className="flex-1 text-sm sm:text-base text-gray-700">İmişli rayonu Xəlfəli kənd orta məktəbi</div>
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-2 sm:gap-4">
-                  <div className="flex-shrink-0 sm:w-24 font-bold text-[#0f1d3d]">1992–1997</div>
+                  <div className="shrink-0 sm:w-24 font-bold text-[#0f1d3d]">1992–1997</div>
                   <div className="flex-1 text-sm sm:text-base text-gray-700">Azərbaycan Dillər Universiteti (ingilis-fransız dilləri fakültəsi)</div>
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-2 sm:gap-4">
-                  <div className="flex-shrink-0 sm:w-24 font-bold text-[#0f1d3d]">2000–2005</div>
+                  <div className="shrink-0 sm:w-24 font-bold text-[#0f1d3d]">2000–2005</div>
                   <div className="flex-1 text-sm sm:text-base text-gray-700">Cənubi-Rusiya Humanitar İnstitutu, hüquq fakültəsi</div>
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-2 sm:gap-4">
-                  <div className="flex-shrink-0 sm:w-24 font-bold text-[#0f1d3d]">2004</div>
+                  <div className="shrink-0 sm:w-24 font-bold text-[#0f1d3d]">2004</div>
                   <div className="flex-1 text-sm sm:text-base text-gray-700">Kanada, Montrealdə John Abbott College-də Beynəlxalq İnsan Hüquqları üzrə təlim</div>
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-2 sm:gap-4">
-                  <div className="flex-shrink-0 sm:w-24 font-bold text-[#0f1d3d]">2009</div>
+                  <div className="shrink-0 sm:w-24 font-bold text-[#0f1d3d]">2009</div>
                   <div className="flex-1 text-sm sm:text-base text-gray-700">ABŞ, Kolumbiya Universiteti, Beynəlxalq və Dövlət Siyasəti Məktəbi kursu</div>
                 </div>
               </div>
@@ -323,7 +113,7 @@ const BPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Professional Activity */}
+   
         <div
           ref={(el) => { sectionRefs.current[1] = el; }}
           className={`bg-white rounded-2xl shadow-xl p-6 sm:p-8 lg:p-12 mb-6 sm:mb-8 border border-gray-100 transition-all duration-700 delay-200 ${visibleSections.has(1) ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
@@ -353,7 +143,7 @@ const BPage: React.FC = () => {
 
         </div>
 
-        {/* Public Activity */}
+       
         <div
           ref={(el) => { sectionRefs.current[2] = el; }}
           className={`bg-white rounded-2xl shadow-xl p-6 sm:p-8 lg:p-12 mb-6 sm:mb-8 border border-gray-100 transition-all duration-700 delay-300 ${visibleSections.has(2) ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
@@ -382,10 +172,10 @@ const BPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Political Activity */}
+       
         <div
           ref={(el) => { sectionRefs.current[3] = el; }}
-          className={`bg-gradient-to-br from-[#0f1d3d] to-[#1a2c5b] rounded-2xl shadow-2xl p-6 sm:p-8 lg:p-12 mb-6 sm:mb-8 text-white transition-all duration-700 delay-400 ${visibleSections.has(3) ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          className={`bg-linear-to-br from-[#0f1d3d] to-[#1a2c5b] rounded-2xl shadow-2xl p-6 sm:p-8 lg:p-12 mb-6 sm:mb-8 text-white transition-all duration-700 delay-400 ${visibleSections.has(3) ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
             }`}
         >
           <h2 className="text-2xl sm:text-3xl font-bold mb-6 sm:mb-8 pb-3 border-b-2 border-white/20">
@@ -427,7 +217,7 @@ const BPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Awards */}
+  
         <div
           ref={(el) => { sectionRefs.current[4] = el; }}
           className={`bg-white rounded-2xl shadow-xl p-6 sm:p-8 lg:p-12 mb-6 sm:mb-8 border border-gray-100 transition-all duration-700 delay-500 ${visibleSections.has(4) ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
@@ -437,7 +227,7 @@ const BPage: React.FC = () => {
             Mükafatlar və Təltiflər
           </h2>
 
-          <div className="bg-gradient-to-r from-blue-50 to-gray-50 rounded-xl p-4 sm:p-6 lg:p-8 border-l-4 border-[#0f1d3d]">
+          <div className="bg-linear-to-r from-blue-50 to-gray-50 rounded-xl p-4 sm:p-6 lg:p-8 border-l-4 border-[#0f1d3d]">
             <p className="text-sm sm:text-base lg:text-lg text-gray-700 leading-relaxed">
               Razi Nurullayev Azərbaycan Respublikasında ictimai-siyasi fəaliyyətinə görə <strong className="text-[#0f1d3d]">"Heydər Əliyevin 100 illiyi (1923–2023)"</strong> yubiley medalı ilə təltif edilmişdir.
             </p>
@@ -452,7 +242,7 @@ const BPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Family */}
+    
         <div
           ref={(el) => { sectionRefs.current[5] = el; }}
           className={`bg-white rounded-2xl shadow-xl p-6 sm:p-8 lg:p-12 mb-6 sm:mb-8 border border-gray-100 transition-all duration-700 delay-600 ${visibleSections.has(5) ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
@@ -470,7 +260,7 @@ const BPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Footer */}
+
       <footer className="bg-gray-900 text-white py-8 sm:py-12 mt-12 sm:mt-16">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 sm:gap-6">
