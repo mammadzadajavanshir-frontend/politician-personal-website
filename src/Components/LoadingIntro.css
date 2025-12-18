@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Tangerine:wght@700&display=swap');
+
+.font-dancing {
+  font-family: 'Dancing Script', cursive;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-150px);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0%, 100% {
+    text-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  }
+  50% {
+    text-shadow: 0 0 40px rgba(0, 0, 0, 0.2);
+  }
+}
+
+
+@keyframes logoFloatUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.particle {
+  animation: float 3s infinite;
+}
+
+.name-char {
+  opacity: 0;
+  animation: fadeInUp 0.4s forwards, shimmer 1.5s ease-in-out;
+  text-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+
+.logo-float {
+  opacity: 0;
+  filter: drop-shadow(0 0 20px rgba(0, 0, 0, 0.1));
+  animation: logoFloatUp 1s ease-out 1.8s forwards;
+}
+
+.tangerine-bold {
+  font-family: "Tangerine", cursive;
+  font-weight: 700;
+  font-style: normal;
+}
