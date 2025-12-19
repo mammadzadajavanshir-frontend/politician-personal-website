@@ -253,5 +253,45 @@
             "title": "Nəticə tapılmadı.",
             "reset": "Filtrləri təmizlə"
         }
+    },
+    "privacy": {
+        "title": "Məxfilik Siyasəti",
+        "last_updated": "Son yenilənmə: 18 Dekabr 2025",
+        "return_home": "← Ana Səhifəyə Qayıt",
+        "intro": {
+            "title": "1. Giriş",
+            "p1": "<strong>Razi Nurullayev</strong> / <strong>Milli Cəbhə Partiyasının</strong> (\"biz\", \"bizim\") rəsmi saytına xoş gəlmisiniz. Biz sizin şəxsi məlumatlarınızı və məxfilik hüququnuzu qorumağa sadiqik.",
+            "p2": "Veb saytımıza daxil olduğunuz və bülletenimizə abunə olduğunuz zaman şəxsi məlumatlarınızı bizə etibar edirsiniz. Biz sizin məxfiliyinizə çox ciddi yanaşırıq."
+        },
+        "collect": {
+            "title": "2. Topladığımız Məlumatlar",
+            "desc": "Bizimlə və ya fəaliyyətimizlə maraqlandığınız zaman bizə könüllü olaraq təqdim etdiyiniz şəxsi məlumatları toplayırıq.",
+            "email": "<strong>E-poçt Ünvanları:</strong> Bülletenimizə abunə olduğunuz zaman toplanır.",
+            "usage": "<strong>İstifadə Məlumatları:</strong> İstifadəçi təcrübəsini təkmilləşdirmək üçün veb saytımızla qarşılıqlı əlaqəniz haqqında anonim məlumat toplaya bilərik.",
+            "storage": "<strong>Yerli Yaddaş (Local Storage):</strong> Artıq abunə olub-olmadığınızı və ya pəncərəni bağladığınızı yadda saxlamaq üçün brauzerinizin yerli yaddaşından istifadə edirik."
+        },
+        "use": {
+            "title": "3. Məlumatlarınızdan Necə İstifadə Edirik",
+            "desc": "Topladığımız və ya qəbul etdiyimiz məlumatları aşağıdakı məqsədlər üçün istifadə edirik:",
+            "li1": "Sizə inzibati məlumat göndərmək üçün.",
+            "li2": "Marketinq və təşviqat məlumatlarını (xüsusilə bülletenimizi) göndərmək üçün.",
+            "li3": "Xidmətlərimizi qorumaq üçün (spamın qarşısının alınması)."
+        },
+        "third_party": {
+            "title": "4. Üçüncü Tərəf Xidmətləri",
+            "desc": "Abunəçi bazamızı təhlükəsiz saxlamaq və idarə etmək üçün <strong>Google Firebase</strong>-dən istifadə edirik. Xidmətimizdən istifadə etməklə siz məlumatlarınızın Google tərəfindən ötürüləcəyini və saxlanılacağını qəbul edirsiniz."
+        },
+        "rights": {
+            "title": "5. Hüquqlarınız",
+            "desc": "Yerləşdiyiniz yerdən asılı olaraq, məlumatlarınızla bağlı aşağıdakı hüquqlarınız ola bilər:",
+            "li1": "Şəxsi məlumatlarınıza giriş tələb etmək və nüsxəsini əldə etmək hüququ.",
+            "li2": "Düzəliş və ya silinmə (abunəliyin ləğvi) tələb etmək hüququ.",
+            "li3": "Şəxsi məlumatlarınızın emalını məhdudlaşdırmaq hüququ.",
+            "unsubscribe": "<strong>Abunəliyi ləğv etmək üçün:</strong> Göndərdiyimiz e-poçtlardakı abunəlikdən çıxmaq linkinə klikləməklə və ya birbaşa bizimlə əlaqə saxlayaraq istənilən vaxt marketinq e-poçt siyahımızdan çıxa bilərsiniz."
+        },
+        "contact": {
+            "title": "6. Bizimlə Əlaqə",
+            "desc": "Bu siyasətlə bağlı suallarınız və ya şərhləriniz varsa, bizə e-poçt yaza bilərsiniz:"
+        }
     }
 }

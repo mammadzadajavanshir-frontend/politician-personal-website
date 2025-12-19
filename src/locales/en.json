@@ -253,5 +253,45 @@
             "title": "No results found.",
             "reset": "Clear filters"
         }
+    },
+    "privacy": {
+        "title": "Privacy Policy",
+        "last_updated": "Last Updated: December 18, 2025",
+        "return_home": "← Return to Home",
+        "intro": {
+            "title": "1. Introduction",
+            "p1": "Welcome to the official website of <strong>Razi Nurullayev</strong> / <strong>National Front Party</strong> (\"we,\" \"our,\" or \"us\"). We are committed to protecting your personal information and your right to privacy.",
+            "p2": "When you visit our website and subscribe to our newsletter, you trust us with your personal information. We take your privacy very seriously."
+        },
+        "collect": {
+            "title": "2. Information We Collect",
+            "desc": "We collect personal information that you voluntarily provide to us when you express an interest in obtaining information about us or our activities.",
+            "email": "<strong>Email Addresses:</strong> Collected when you sign up for our newsletter.",
+            "usage": "<strong>Usage Data:</strong> We may collect anonymous information about how you interact with our website to improve user experience.",
+            "storage": "<strong>Local Storage:</strong> We use your browser's local storage to remember if you have already subscribed or dismissed our popup."
+        },
+        "use": {
+            "title": "3. How We Use Your Information",
+            "desc": "We use the information we collect or receive:",
+            "li1": "To send you administrative information.",
+            "li2": "To send you marketing and promotional communications (specifically our newsletter).",
+            "li3": "To protect our services (spam prevention)."
+        },
+        "third_party": {
+            "title": "4. Third-Party Services",
+            "desc": "We utilize <strong>Google Firebase</strong> to securely store and manage our subscriber database. By using our service, you acknowledge and agree that your data will be transferred to and stored by Google."
+        },
+        "rights": {
+            "title": "5. Your Rights",
+            "desc": "Depending on your location, you may have the following rights regarding your data:",
+            "li1": "The right to request access to and obtain a copy of your personal information.",
+            "li2": "The right to request rectification or erasure (unsubscribe).",
+            "li3": "The right to restrict the processing of your personal information.",
+            "unsubscribe": "<strong>To Unsubscribe:</strong> You may unsubscribe from our marketing email list at any time by clicking on the unsubscribe link in the emails that we send or by contacting us directly."
+        },
+        "contact": {
+            "title": "6. Contact Us",
+            "desc": "If you have questions or comments about this policy, you may email us at:"
+        }
     }
 }
