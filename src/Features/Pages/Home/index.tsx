@@ -11,7 +11,7 @@ const HomePage = () => {
     useEffect(() => {
 
         const hasSeenLoading = sessionStorage.getItem('hasSeenLoading');
-        
+
         if (!hasSeenLoading) {
             setShowLoading(true);
         }
@@ -19,10 +19,10 @@ const HomePage = () => {
 
     const handleLoadingComplete = () => {
         setShowLoading(false);
-        
+
         sessionStorage.setItem('hasSeenLoading', 'true');
-        
-     
+
+
         setTimeout(() => {
             setShowEmailPopup(true);
         }, 500);
@@ -32,7 +32,7 @@ const HomePage = () => {
         <>
             {showLoading && <LoadingIntro onComplete={handleLoadingComplete} />}
             {showEmailPopup && <EmailPopup />}
-            
+
             <div className="p-4 flex flex-col justify-center items-center gap-4">
                 <h1 className="text-2xl font-bold">{t("home")}</h1>
                 <img
