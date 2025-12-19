@@ -1,4 +1,3 @@
-import ContactBanner from "../../Sections/ContactSections/ContactBanner"
 // @ts-ignore: implicit any from .jsx module without declaration
 import ContactForm from "../../Sections/ContactSections/ContactForm"
 
