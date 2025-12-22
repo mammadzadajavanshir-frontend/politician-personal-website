@@ -21,7 +21,7 @@ const LanguageSwitcher = () => {
 
     return (
         <div
-            className="relative z-300"
+            className="relative z-49"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
         >

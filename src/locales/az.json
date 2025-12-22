@@ -293,5 +293,81 @@
             "title": "6. Bizimlə Əlaqə",
             "desc": "Bu siyasətlə bağlı suallarınız və ya şərhləriniz varsa, bizə e-poçt yaza bilərsiniz:"
         }
+    },
+    "home_page": {
+        "hero": {
+            "role": "Milli Məclis Deputatı",
+            "name": "Razi Nurullayev",
+            "title": "Azərbaycan Respublikası Milli Məclisinin Deputatı",
+            "description": "Xalqın maraqlarına xidmət edən, şəffaflıq və ictimai hesabatlılığı fəaliyyətinin əsas prinsipi hesab edən Milli Məclisin deputatı.",
+            "btn_bio": "Bioqrafiya",
+            "btn_news": "Xəbərlər"
+        },
+        "intro": {
+            "text": "Uzun illər ictimai-siyasi fəaliyyət göstərən, parlament işi və vətəndaşlarla birbaşa ünsiyyəti ilə tanınan siyasətçi. Təhsil, sosial rifah və davamlı iqtisadi inkişaf istiqamətlərində təşəbbüslərlə çıxış edən dövlət xadimi.",
+            "stats": {
+                "years": "20+ il ictimai fəaliyyət",
+                "years_desc": "Parlament və ictimai sahədə",
+                "service": "Xalqa Xidmət",
+                "service_desc": "Cəmiyyət mənafeyi prioritet",
+                "global": "Beynəlxalq Əlaqələr",
+                "global_desc": "Qlobal şəbəkə"
+            },
+            "full_bio": "Tam Bioqrafiya"
+        },
+        "social": {
+            "title": "Sosial Media",
+            "subtitle": "Bizə qoşulun və son xəbərlərdən xəbərdar olun",
+            "follow": "İzlə"
+        },
+        "focus_areas": {
+            "title": "Əsas Fəaliyyət Sahələri",
+            "subtitle": "Xalqın mənafeyi üçün davamlı işləyirik",
+            "education": {
+                "title": "Təhsil və Gənclər",
+                "desc": "Gələcək nəslin inkişafı"
+            },
+            "social": {
+                "title": "Sosial Siyasət",
+                "desc": "Cəmiyyətin rifahı"
+            },
+            "economy": {
+                "title": "İqtisadi İnkişaf",
+                "desc": "Davamlı böyümə"
+            },
+            "international": {
+                "title": "Beynəlxalq Əlaqələr",
+                "desc": "Qlobal əməkdaşlıq"
+            }
+        },
+        "activity": {
+            "title": "Fəaliyyət",
+            "parliament": {
+                "title": "Milli Məclisdə fəaliyyəti",
+                "desc": "Parlament üzvü kimi fəaliyyəti və təşəbbüsləri"
+            },
+            "party": {
+                "title": "Milli Cəbhə Partiyasının",
+                "desc": "Azərbaycan Milli Cəbhə Partiyasının rəsmi saytı"
+            },
+            "citizens": {
+                "title": "Vətəndaşlarla görüşlər",
+                "desc": "Qəbul günləri və ictimai görüşlər"
+            },
+            "international": {
+                "title": "Beynəlxalq və regional fəaliyyət",
+                "desc": "Forumlar, görüşlər və beynəlxalq tədbirlər"
+            },
+            "more": "Ətraflı"
+        },
+        "news": {
+            "title": "Son Xəbərlər",
+            "read_all": "Bütün Xəbərlər"
+        },
+        "cta": {
+            "title": "Məlumatda qalın. Əlaqədə olun.",
+            "subtitle": "Fəaliyyətlərimiz və təşəbbüslərimiz haqqında xəbərdar olun",
+            "contact": "Əlaqə"
+        }
     }
 }

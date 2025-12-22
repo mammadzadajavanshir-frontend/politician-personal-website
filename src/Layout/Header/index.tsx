@@ -19,7 +19,7 @@ const Header = () => {
     return (
         <header className="bg-gradient-to-br from-blue-950 via-blue-900 to-blue-950 shadow-lg">
             <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex justify-between items-center h-24">
+                <div className="flex justify-between items-center h-26">
                     <div className="flex justify-between items-center space-x-4">
                         <Link to="/" className="flex items-center space-x-3 sm:space-x-4 group z-10">
                             {/* Translated Name */}

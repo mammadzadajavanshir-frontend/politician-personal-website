@@ -293,5 +293,81 @@
             "title": "6. Contact Us",
             "desc": "If you have questions or comments about this policy, you may email us at:"
         }
+    },
+    "home_page": {
+        "hero": {
+            "role": "Member of Parliament",
+            "name": "Razi Nurullayev",
+            "title": "Member of the Milli Majlis of the Republic of Azerbaijan",
+            "description": "A Member of Parliament serving the interests of the people, prioritizing transparency and public accountability as the main principles of his activity.",
+            "btn_bio": "Biography",
+            "btn_news": "News"
+        },
+        "intro": {
+            "text": "A politician known for many years of socio-political activity, parliamentary work, and direct communication with citizens. A statesman who initiates proposals in the fields of education, social welfare, and sustainable economic development.",
+            "stats": {
+                "years": "20+ years public activity",
+                "years_desc": "In parliament and public sphere",
+                "service": "Service to the People",
+                "service_desc": "Public interest is priority",
+                "global": "International Relations",
+                "global_desc": "Global network"
+            },
+            "full_bio": "Full Biography"
+        },
+        "social": {
+            "title": "Social Media",
+            "subtitle": "Join us and stay updated with the latest news",
+            "follow": "Follow"
+        },
+        "focus_areas": {
+            "title": "Key Focus Areas",
+            "subtitle": "We work continuously for the benefit of the people",
+            "education": {
+                "title": "Education and Youth",
+                "desc": "Development of the future generation"
+            },
+            "social": {
+                "title": "Social Policy",
+                "desc": "Welfare of society"
+            },
+            "economy": {
+                "title": "Economic Development",
+                "desc": "Sustainable growth"
+            },
+            "international": {
+                "title": "International Relations",
+                "desc": "Global cooperation"
+            }
+        },
+        "activity": {
+            "title": "Activity",
+            "parliament": {
+                "title": "Activity in Milli Majlis",
+                "desc": "Activities and initiatives as a parliament member"
+            },
+            "party": {
+                "title": "National Front Party",
+                "desc": "Official website of the National Front Party of Azerbaijan"
+            },
+            "citizens": {
+                "title": "Meetings with Citizens",
+                "desc": "Reception days and public meetings"
+            },
+            "international": {
+                "title": "International & Regional Activity",
+                "desc": "Forums, meetings and international events"
+            },
+            "more": "More"
+        },
+        "news": {
+            "title": "Latest News",
+            "read_all": "All News"
+        },
+        "cta": {
+            "title": "Stay Informed. Stay Connected.",
+            "subtitle": "Be informed about our activities and initiatives",
+            "contact": "Contact"
+        }
     }
 }
