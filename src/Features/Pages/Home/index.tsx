@@ -8,6 +8,9 @@ import { ExternalLink } from 'lucide-react';
 import EmailPopup from '../../../Components/EmailPopup';
 import LoadingIntro from '../../../Components/LoadingIntro';
 
+
+
+
 interface NewsItem {
   _id: string;
   title: string;
@@ -28,36 +31,39 @@ export default function PoliticianHomepage() {
   const [showIntro, setShowIntro] = useState(false);
   const [showEmailPopup, setShowEmailPopup] = useState(false);
 
-  useEffect(() => {
-    const hasSeenIntro = localStorage.getItem("introSeen");
-    const hasSeenEmail = localStorage.getItem("emailPopupSeen");
 
-    if (!hasSeenIntro) {
-      setShowIntro(true);
-    } else if (!hasSeenEmail) {
-      setShowEmailPopup(true);
+useEffect(() => {
+  const hasSeenIntro = localStorage.getItem("introSeen");
+  const hasSeenEmail = localStorage.getItem("emailPopupSeen");
+
+  if (!hasSeenIntro) {
+    setShowIntro(true);
+  } else if (!hasSeenEmail) {
+    setShowEmailPopup(true);
+  }
+
+  setIsVisible(true);
+
+  const fetchNews = async () => {
+    try {
+      const query = `*[_type == "news"] | order(publishedAt desc)[0...3] {
+        _id, title, slug, publishedAt, excerpt, mainImage, tags
+      }`;
+      const data = await client.fetch(query);
+      setNews(data);
+      setLoading(false);
+    } catch (error) {
+      console.error('Error loading news:', error);
+      setLoading(false);
     }
+  };
 
-    setIsVisible(true);
+  fetchNews();
+}, []);
 
-    const fetchNews = async () => {
-      try {
-        const query = `*[_type == "news"] | order(publishedAt desc)[0...3] {
-          _id, title, slug, publishedAt, excerpt, mainImage, tags
-        }`;
-        const data = await client.fetch(query);
-        setNews(data);
-        setLoading(false);
-      } catch (error) {
-        console.error('Error loading news:', error);
-        setLoading(false);
-      }
-    };
 
-    fetchNews();
-  }, []);
 
-  // Memoize focus areas to react to language changes
+  
   const focusAreas = useMemo(() => [
     { icon: GraduationCap, title: t('home_page.focus_areas.education.title'), desc: t('home_page.focus_areas.education.desc') },
     { icon: Users, title: t('home_page.focus_areas.social.title'), desc: t('home_page.focus_areas.social.desc') },
@@ -65,14 +71,16 @@ export default function PoliticianHomepage() {
     { icon: Globe, title: t('home_page.focus_areas.international.title'), desc: t('home_page.focus_areas.international.desc') }
   ], [t]);
 
+
   const getImageUrl = (image: any): string | null => {
     if (!image) return null;
     return urlFor(image).width(800).height(600).url();
   };
 
+
   const formatDate = (dateString: string): string => {
     const date = new Date(dateString);
-    return date.toLocaleDateString(i18n.language, {
+    return date.toLocaleDateString(i18n.language, { // Dynamic locale
       day: 'numeric',
       month: 'long',
       year: 'numeric'
@@ -80,32 +88,33 @@ export default function PoliticianHomepage() {
   };
 
   const handleIntroComplete = () => {
-    localStorage.setItem("introSeen", "true");
-    setShowIntro(false);
+  localStorage.setItem("introSeen", "true");
+  setShowIntro(false);
 
-    const hasSeenEmail = localStorage.getItem("emailPopupSeen");
-    if (!hasSeenEmail) {
-      setShowEmailPopup(true);
-    }
-  };
-
-  const handleEmailClose = () => {
-    localStorage.setItem("emailPopupSeen", "true");
-    setShowEmailPopup(false);
-  };
-
-  if (showIntro) {
-    return <LoadingIntro onComplete={handleIntroComplete} />;
+  const hasSeenEmail = localStorage.getItem("emailPopupSeen");
+  if (!hasSeenEmail) {
+    setShowEmailPopup(true);
   }
+};
+
+
+const handleEmailClose = () => {
+  localStorage.setItem("emailPopupSeen", "true");
+  setShowEmailPopup(false);
+};
+
+
+
+if (showIntro) {
+  return <LoadingIntro onComplete={handleIntroComplete} />;
+}
 
   return (
 
     <div className="bg-white">
 
       <EmailPopup isOpen={showEmailPopup} onClose={handleEmailClose} />
-
-
-      {/* HERO SECTION */}
+      
       <section className="relative bg-gradient-to-br from-slate-800 via-blue-900 to-slate-900 text-white py-20 px-6 overflow-hidden">
 
         <div className="absolute inset-0 opacity-10">
@@ -131,10 +140,10 @@ export default function PoliticianHomepage() {
 
 
             <div className="flex-1 text-center md:text-left">
-              <div className="inline-flex items-center gap-4 px-3 py-1 bg-[#2c3d61] backdrop-blur-md rounded-2xl text-base font-bold mb-6 border border-white/30 shadow-2xl  transition-all duration-300 group">
+              <div className="inline-flex items-center gap-4 px-3 py-1 bg-[#2c3d61] backdrop-blur-md rounded-2xl text-base font-bold mb-6 border border-white/30 shadow-2xl transition-all duration-300 group">
                 <div className="relative shrink-0">
                   <div className="absolute inset-0 rounded-xl blur-md opacity-60 group-hover:opacity-80 transition-opacity"></div>
-                  <div className="relative bg-none rounded-xl  shadow-lg">
+                  <div className="relative bg-none rounded-xl shadow-lg">
                     <img className='h-12 w-12 ' src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Logo_of_the_National_Assembly_of_Azerbaijan.svg/1024px-Logo_of_the_National_Assembly_of_Azerbaijan.svg.png?20220522222652" alt="" />
 
                   </div>
@@ -164,15 +173,33 @@ export default function PoliticianHomepage() {
         </div>
 
 
-        <div className="absolute bottom-0 left-0 right-0">
-          <svg viewBox="0 0 1440 120" className="w-full h-12 fill-gray-50">
-            <path d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z"></path>
-          </svg>
-        </div>
+
+<div className="absolute bottom-0 left-0 right-0 h-8 flex">
+  <div className="flex-1 relative overflow-hidden">
+    <div className="absolute inset-0 bg-gradient-to-br from-[#00B5E2] via-[#0099CC] to-[#0077AA]"></div>
+    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent transform -skew-x-12 translate-x-full animate-shine"></div>
+    <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.3),transparent_50%)]"></div>
+    <div className="absolute bottom-0 w-full h-px bg-gradient-to-r from-transparent via-cyan-300 to-transparent shadow-[0_0_10px_rgba(6,182,212,0.5)]"></div>
+  </div>
+  
+  <div className="flex-1 relative overflow-hidden">
+    <div className="absolute inset-0 bg-gradient-to-br from-[#EF3340] via-[#E02030] to-[#C01020]"></div>
+    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent transform -skew-x-12 translate-x-full animate-shine" style={{animationDelay: '0.3s'}}></div>
+    <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.3),transparent_50%)]"></div>
+    <div className="absolute bottom-0 w-full h-px bg-gradient-to-r from-transparent via-red-300 to-transparent shadow-[0_0_10px_rgba(239,51,64,0.5)]"></div>
+  </div>
+  
+  <div className="flex-1 relative overflow-hidden">
+    <div className="absolute inset-0 bg-gradient-to-br from-[#509E2F] via-[#449127] to-[#2D7A1F]"></div>
+    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent transform -skew-x-12 translate-x-full animate-shine" style={{animationDelay: '0.6s'}}></div>
+    <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.3),transparent_50%)]"></div>
+    <div className="absolute bottom-0 w-full h-px bg-gradient-to-r from-transparent via-green-300 to-transparent shadow-[0_0_10px_rgba(80,158,47,0.5)]"></div>
+  </div>
+</div>
       </section>
 
 
-      {/* INTRO & STATS */}
+
       <section className="py-16 px-6 bg-gray-50">
         <div className="max-w-5xl mx-auto">
           <p className="text-lg text-gray-700 mb-8 leading-relaxed text-center max-w-3xl mx-auto">
@@ -205,9 +232,9 @@ export default function PoliticianHomepage() {
 
 
 
-      {/* SOCIAL MEDIA SECTION */}
+
       <section className="py-20 px-6 bg-gradient-to-b from-slate-200 via-slate-100 to-gray-100 relative overflow-hidden">
-        {/* Animated Background */}
+      
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <motion.div
             className="absolute top-20 left-10 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"
@@ -254,9 +281,9 @@ export default function PoliticianHomepage() {
             </p>
           </motion.div>
 
-          {/* Social Cards Grid */}
+   
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
-            {/* Instagram Card */}
+            
             <motion.div
               className="group"
               initial={{ opacity: 0, y: 40 }}
@@ -265,7 +292,7 @@ export default function PoliticianHomepage() {
               transition={{ duration: 0.6, delay: 0.1 }}
             >
               <div className="bg-slate-800/50 backdrop-blur-xl rounded-2xl md:rounded-3xl overflow-hidden border border-slate-700/50 shadow-2xl hover:shadow-purple-500/20 transition-all duration-500 h-full">
-                {/* Instagram Header */}
+                
                 <div className="bg-gradient-to-br from-purple-600 via-pink-600 to-orange-500 p-4 sm:p-6 md:p-8 relative overflow-hidden">
                   <motion.div
                     className="absolute inset-0 bg-black/10"
@@ -315,7 +342,7 @@ export default function PoliticianHomepage() {
                   </div>
                 </div>
 
-                {/* Instagram Feed */}
+             
                 <div className="bg-slate-900/50 p-3 sm:p-4 md:p-6">
                   <motion.div
                     className="w-full h-[400px] sm:h-[550px] md:h-[600px] bg-slate-800/50 rounded-xl md:rounded-2xl overflow-hidden border border-slate-700/50 shadow-inner"
@@ -335,7 +362,7 @@ export default function PoliticianHomepage() {
               </div>
             </motion.div>
 
-            {/* Facebook Card */}
+            
             <motion.div
               className="group"
               initial={{ opacity: 0, y: 40 }}
@@ -344,7 +371,7 @@ export default function PoliticianHomepage() {
               transition={{ duration: 0.6, delay: 0.2 }}
             >
               <div className="bg-slate-800/50 backdrop-blur-xl rounded-2xl md:rounded-3xl overflow-hidden border border-slate-700/50 shadow-2xl hover:shadow-blue-500/20 transition-all duration-500 h-full">
-                {/* Facebook Header */}
+                
                 <div className="bg-gradient-to-br from-blue-600 to-blue-500 p-4 sm:p-6 md:p-8 relative overflow-hidden">
                   <motion.div
                     className="absolute inset-0 bg-black/10"
@@ -394,7 +421,7 @@ export default function PoliticianHomepage() {
                   </div>
                 </div>
 
-                {/* Facebook Feed */}
+               
                 <div className="bg-slate-900/50 p-3 sm:p-4 md:p-6">
                   <motion.div
                     className="w-full h-[400px] sm:h-[550px] md:h-[600px] bg-slate-800/50 rounded-xl md:rounded-2xl overflow-hidden border border-slate-700/50 shadow-inner flex items-center justify-center"
@@ -416,7 +443,7 @@ export default function PoliticianHomepage() {
         </div>
       </section>
 
-      {/* FOCUS AREAS */}
+
       <section className="py-16 px-6 bg-gradient-to-b from-white to-gray-50">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
@@ -453,7 +480,7 @@ export default function PoliticianHomepage() {
       </section>
 
 
-      {/* ACTIVITY SECTION */}
+     
       <section className="py-16 px-6 bg-gray-50">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">{t('home_page.activity.title')}</h2>
@@ -597,7 +624,7 @@ export default function PoliticianHomepage() {
       </section>
 
 
-      {/* LATEST NEWS */}
+
       <section className="py-16 px-6 bg-white">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">{t('home_page.news.title')}</h2>
@@ -685,7 +712,7 @@ export default function PoliticianHomepage() {
 
 
 
-      {/* CTA SECTION */}
+      
       <section className="py-20 px-6 bg-gradient-to-r from-slate-900 to-blue-900 text-white">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl font-bold mb-4">{t('home_page.cta.title')}</h2>
