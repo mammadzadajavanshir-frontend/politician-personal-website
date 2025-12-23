@@ -25,6 +25,7 @@ const LoadingIntro: React.FC<LoadingIntroProps> = ({ onComplete }) => {
     if (isExiting) {
       onComplete?.();
     }
+    
   };
 
   return (

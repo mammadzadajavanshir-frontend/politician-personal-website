@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { ExternalLink } from 'lucide-react';
 
+import EmailPopup from '../../../Components/EmailPopup';
+import LoadingIntro from '../../../Components/LoadingIntro';
 
 interface NewsItem {
   _id: string;
@@ -23,8 +25,19 @@ export default function PoliticianHomepage() {
   const [isVisible, setIsVisible] = useState(false);
   const [news, setNews] = useState<NewsItem[]>([]);
   const [loading, setLoading] = useState(true);
+  const [showIntro, setShowIntro] = useState(false);
+  const [showEmailPopup, setShowEmailPopup] = useState(false);
 
   useEffect(() => {
+    const hasSeenIntro = localStorage.getItem("introSeen");
+    const hasSeenEmail = localStorage.getItem("emailPopupSeen");
+
+    if (!hasSeenIntro) {
+      setShowIntro(true);
+    } else if (!hasSeenEmail) {
+      setShowEmailPopup(true);
+    }
+
     setIsVisible(true);
 
     const fetchNews = async () => {
@@ -42,17 +55,6 @@ export default function PoliticianHomepage() {
     };
 
     fetchNews();
-
-    const script = document.createElement('script');
-    script.src = '//www.instagram.com/embed.js';
-    script.async = true;
-    document.body.appendChild(script);
-
-    return () => {
-      if (script.parentNode) {
-        script.parentNode.removeChild(script);
-      }
-    };
   }, []);
 
   // Memoize focus areas to react to language changes
@@ -63,24 +65,45 @@ export default function PoliticianHomepage() {
     { icon: Globe, title: t('home_page.focus_areas.international.title'), desc: t('home_page.focus_areas.international.desc') }
   ], [t]);
 
-
   const getImageUrl = (image: any): string | null => {
     if (!image) return null;
     return urlFor(image).width(800).height(600).url();
   };
 
-
   const formatDate = (dateString: string): string => {
     const date = new Date(dateString);
-    return date.toLocaleDateString(i18n.language, { // Dynamic locale
+    return date.toLocaleDateString(i18n.language, {
       day: 'numeric',
       month: 'long',
       year: 'numeric'
     });
   };
 
+  const handleIntroComplete = () => {
+    localStorage.setItem("introSeen", "true");
+    setShowIntro(false);
+
+    const hasSeenEmail = localStorage.getItem("emailPopupSeen");
+    if (!hasSeenEmail) {
+      setShowEmailPopup(true);
+    }
+  };
+
+  const handleEmailClose = () => {
+    localStorage.setItem("emailPopupSeen", "true");
+    setShowEmailPopup(false);
+  };
+
+  if (showIntro) {
+    return <LoadingIntro onComplete={handleIntroComplete} />;
+  }
+
   return (
+
     <div className="bg-white">
+
+      <EmailPopup isOpen={showEmailPopup} onClose={handleEmailClose} />
+
 
       {/* HERO SECTION */}
       <section className="relative bg-gradient-to-br from-slate-800 via-blue-900 to-slate-900 text-white py-20 px-6 overflow-hidden">

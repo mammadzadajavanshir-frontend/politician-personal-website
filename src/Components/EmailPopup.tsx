@@ -2,25 +2,16 @@ import { useState, useEffect } from "react";
 import { collection, addDoc } from "firebase/firestore";
 import { db } from "../firebase"; // Ensure this path is correct
 
-const EmailPopup = () => {
-  const [isOpen, setIsOpen] = useState(false);
+interface EmailPopupProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+const EmailPopup = ({ isOpen, onClose }: EmailPopupProps) => {
   const [email, setEmail] = useState("");
-  const [agreed, setAgreed] = useState(false); // Compliance State
+  const [agreed, setAgreed] = useState(false);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
-
-  useEffect(() => {
-    // 1. Check if user has already subscribed
-    const hasSubscribed = localStorage.getItem("newsletter_subscribed");
-
-    // 2. If NOT subscribed, show popup after delay
-    if (!hasSubscribed) {
-      const timer = setTimeout(() => {
-        setIsOpen(true);
-      }, 8000); // 8 seconds delay
-      return () => clearTimeout(timer);
-    }
-  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -51,11 +42,11 @@ const EmailPopup = () => {
       setStatus("success");
 
       // IMPORTANT: Save to local storage so it never shows again
-      localStorage.setItem("newsletter_subscribed", "true");
+      localStorage.setItem("emailPopupSeen", "true");
 
       // Close automatically after 2 seconds
       setTimeout(() => {
-        setIsOpen(false);
+        onClose();
       }, 2500);
 
     } catch (err) {
@@ -66,17 +57,16 @@ const EmailPopup = () => {
   };
 
   const handleClose = () => {
-    setIsOpen(false);
-    // Optional: If you want to snooze it for a session even if they didn't subscribe
-    // sessionStorage.setItem("newsletter_snoozed", "true"); 
+    onClose();
   };
 
   if (!isOpen && status !== "success") return null;
 
   return (
     <div
-      className={`fixed inset-0 z-[9999] flex items-center justify-center px-4 transition-all duration-500 ${isOpen ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
-        }`}
+      className={`fixed inset-0 z-[9999] flex items-center justify-center px-4 transition-all duration-500 ${
+        isOpen ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
+      }`}
     >
       {/* Backdrop with Blur */}
       <div
@@ -85,8 +75,9 @@ const EmailPopup = () => {
       />
 
       {/* Card */}
-      <div className={`relative bg-white w-full max-w-[420px] rounded-2xl shadow-2xl overflow-hidden transform transition-all duration-500 cubic-bezier(0.16, 1, 0.3, 1) ${isOpen ? "translate-y-0 scale-100" : "translate-y-8 scale-95"
-        }`}>
+      <div className={`relative bg-white w-full max-w-[420px] rounded-2xl shadow-2xl overflow-hidden transform transition-all duration-500 cubic-bezier(0.16, 1, 0.3, 1) ${
+        isOpen ? "translate-y-0 scale-100" : "translate-y-8 scale-95"
+      }`}>
 
         {/* Top Decorative Bar */}
         <div className="h-2 w-full bg-gradient-to-r from-blue-600 to-indigo-600"></div>
@@ -156,10 +147,11 @@ const EmailPopup = () => {
                 <button
                   type="submit"
                   disabled={status === "loading" || !agreed}
-                  className={`w-full text-white font-medium rounded-lg text-sm px-5 py-3 text-center transition-all duration-300 shadow-md ${agreed
+                  className={`w-full text-white font-medium rounded-lg text-sm px-5 py-3 text-center transition-all duration-300 shadow-md ${
+                    agreed
                       ? "bg-gradient-to-r from-blue-600 to-indigo-600 hover:shadow-lg hover:scale-[1.01]"
                       : "bg-gray-300 cursor-not-allowed"
-                    }`}
+                  }`}
                 >
                   {status === "loading" ? (
                     <span className="flex items-center justify-center gap-2">
