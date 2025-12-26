@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { collection, addDoc } from "firebase/firestore";
 import { db } from "../firebase"; // Ensure this path is correct
 
@@ -64,9 +64,8 @@ const EmailPopup = ({ isOpen, onClose }: EmailPopupProps) => {
 
   return (
     <div
-      className={`fixed inset-0 z-[9999] flex items-center justify-center px-4 transition-all duration-500 ${
-        isOpen ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
-      }`}
+      className={`fixed inset-0 z-[9999] flex items-center justify-center px-4 transition-all duration-500 ${isOpen ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
+        }`}
     >
       {/* Backdrop with Blur */}
       <div
@@ -75,9 +74,8 @@ const EmailPopup = ({ isOpen, onClose }: EmailPopupProps) => {
       />
 
       {/* Card */}
-      <div className={`relative bg-white w-full max-w-[420px] rounded-2xl shadow-2xl overflow-hidden transform transition-all duration-500 cubic-bezier(0.16, 1, 0.3, 1) ${
-        isOpen ? "translate-y-0 scale-100" : "translate-y-8 scale-95"
-      }`}>
+      <div className={`relative bg-white w-full max-w-[420px] rounded-2xl shadow-2xl overflow-hidden transform transition-all duration-500 cubic-bezier(0.16, 1, 0.3, 1) ${isOpen ? "translate-y-0 scale-100" : "translate-y-8 scale-95"
+        }`}>
 
         {/* Top Decorative Bar */}
         <div className="h-2 w-full bg-gradient-to-r from-blue-600 to-indigo-600"></div>
@@ -147,11 +145,10 @@ const EmailPopup = ({ isOpen, onClose }: EmailPopupProps) => {
                 <button
                   type="submit"
                   disabled={status === "loading" || !agreed}
-                  className={`w-full text-white font-medium rounded-lg text-sm px-5 py-3 text-center transition-all duration-300 shadow-md ${
-                    agreed
+                  className={`w-full text-white font-medium rounded-lg text-sm px-5 py-3 text-center transition-all duration-300 shadow-md ${agreed
                       ? "bg-gradient-to-r from-blue-600 to-indigo-600 hover:shadow-lg hover:scale-[1.01]"
                       : "bg-gray-300 cursor-not-allowed"
-                  }`}
+                    }`}
                 >
                   {status === "loading" ? (
                     <span className="flex items-center justify-center gap-2">
