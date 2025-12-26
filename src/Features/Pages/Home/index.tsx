@@ -32,38 +32,38 @@ export default function PoliticianHomepage() {
   const [showEmailPopup, setShowEmailPopup] = useState(false);
 
 
-useEffect(() => {
-  const hasSeenIntro = localStorage.getItem("introSeen");
-  const hasSeenEmail = localStorage.getItem("emailPopupSeen");
+  useEffect(() => {
+    const hasSeenIntro = localStorage.getItem("introSeen");
+    const hasSeenEmail = localStorage.getItem("emailPopupSeen");
 
-  if (!hasSeenIntro) {
-    setShowIntro(true);
-  } else if (!hasSeenEmail) {
-    setShowEmailPopup(true);
-  }
+    if (!hasSeenIntro) {
+      setShowIntro(true);
+    } else if (!hasSeenEmail) {
+      setShowEmailPopup(true);
+    }
 
-  setIsVisible(true);
+    setIsVisible(true);
 
-  const fetchNews = async () => {
-    try {
-      const query = `*[_type == "news"] | order(publishedAt desc)[0...3] {
+    const fetchNews = async () => {
+      try {
+        const query = `*[_type == "news"] | order(publishedAt desc)[0...3] {
         _id, title, slug, publishedAt, excerpt, mainImage, tags
       }`;
-      const data = await client.fetch(query);
-      setNews(data);
-      setLoading(false);
-    } catch (error) {
-      console.error('Error loading news:', error);
-      setLoading(false);
-    }
-  };
+        const data = await client.fetch(query);
+        setNews(data);
+        setLoading(false);
+      } catch (error) {
+        console.error('Error loading news:', error);
+        setLoading(false);
+      }
+    };
 
-  fetchNews();
-}, []);
+    fetchNews();
+  }, []);
 
 
 
-  
+
   const focusAreas = useMemo(() => [
     { icon: GraduationCap, title: t('home_page.focus_areas.education.title'), desc: t('home_page.focus_areas.education.desc') },
     { icon: Users, title: t('home_page.focus_areas.social.title'), desc: t('home_page.focus_areas.social.desc') },
@@ -88,33 +88,33 @@ useEffect(() => {
   };
 
   const handleIntroComplete = () => {
-  localStorage.setItem("introSeen", "true");
-  setShowIntro(false);
+    localStorage.setItem("introSeen", "true");
+    setShowIntro(false);
 
-  const hasSeenEmail = localStorage.getItem("emailPopupSeen");
-  if (!hasSeenEmail) {
-    setShowEmailPopup(true);
+    const hasSeenEmail = localStorage.getItem("emailPopupSeen");
+    if (!hasSeenEmail) {
+      setShowEmailPopup(true);
+    }
+  };
+
+
+  const handleEmailClose = () => {
+    localStorage.setItem("emailPopupSeen", "true");
+    setShowEmailPopup(false);
+  };
+
+
+
+  if (showIntro) {
+    return <LoadingIntro onComplete={handleIntroComplete} />;
   }
-};
-
-
-const handleEmailClose = () => {
-  localStorage.setItem("emailPopupSeen", "true");
-  setShowEmailPopup(false);
-};
-
-
-
-if (showIntro) {
-  return <LoadingIntro onComplete={handleIntroComplete} />;
-}
 
   return (
 
     <div className="bg-white">
 
       <EmailPopup isOpen={showEmailPopup} onClose={handleEmailClose} />
-      
+
       <section className="relative bg-gradient-to-br from-slate-800 via-blue-900 to-slate-900 text-white py-20 px-6 overflow-hidden">
 
         <div className="absolute inset-0 opacity-10">
@@ -174,28 +174,28 @@ if (showIntro) {
 
 
 
-<div className="absolute bottom-0 left-0 right-0 h-8 flex">
-  <div className="flex-1 relative overflow-hidden">
-    <div className="absolute inset-0 bg-gradient-to-br from-[#00B5E2] via-[#0099CC] to-[#0077AA]"></div>
-    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent transform -skew-x-12 translate-x-full animate-shine"></div>
-    <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.3),transparent_50%)]"></div>
-    <div className="absolute bottom-0 w-full h-px bg-gradient-to-r from-transparent via-cyan-300 to-transparent shadow-[0_0_10px_rgba(6,182,212,0.5)]"></div>
-  </div>
-  
-  <div className="flex-1 relative overflow-hidden">
-    <div className="absolute inset-0 bg-gradient-to-br from-[#EF3340] via-[#E02030] to-[#C01020]"></div>
-    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent transform -skew-x-12 translate-x-full animate-shine" style={{animationDelay: '0.3s'}}></div>
-    <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.3),transparent_50%)]"></div>
-    <div className="absolute bottom-0 w-full h-px bg-gradient-to-r from-transparent via-red-300 to-transparent shadow-[0_0_10px_rgba(239,51,64,0.5)]"></div>
-  </div>
-  
-  <div className="flex-1 relative overflow-hidden">
-    <div className="absolute inset-0 bg-gradient-to-br from-[#509E2F] via-[#449127] to-[#2D7A1F]"></div>
-    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent transform -skew-x-12 translate-x-full animate-shine" style={{animationDelay: '0.6s'}}></div>
-    <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.3),transparent_50%)]"></div>
-    <div className="absolute bottom-0 w-full h-px bg-gradient-to-r from-transparent via-green-300 to-transparent shadow-[0_0_10px_rgba(80,158,47,0.5)]"></div>
-  </div>
-</div>
+        <div className="absolute bottom-0 left-0 right-0 h-8 flex">
+          <div className="flex-1 relative overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-br from-[#00B5E2] via-[#0099CC] to-[#0077AA]"></div>
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent transform -skew-x-12 translate-x-full animate-shine"></div>
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.3),transparent_50%)]"></div>
+            <div className="absolute bottom-0 w-full h-px bg-gradient-to-r from-transparent via-cyan-300 to-transparent shadow-[0_0_10px_rgba(6,182,212,0.5)]"></div>
+          </div>
+
+          <div className="flex-1 relative overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-br from-[#EF3340] via-[#E02030] to-[#C01020]"></div>
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent transform -skew-x-12 translate-x-full animate-shine" style={{ animationDelay: '0.3s' }}></div>
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.3),transparent_50%)]"></div>
+            <div className="absolute bottom-0 w-full h-px bg-gradient-to-r from-transparent via-red-300 to-transparent shadow-[0_0_10px_rgba(239,51,64,0.5)]"></div>
+          </div>
+
+          <div className="flex-1 relative overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-br from-[#509E2F] via-[#449127] to-[#2D7A1F]"></div>
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent transform -skew-x-12 translate-x-full animate-shine" style={{ animationDelay: '0.6s' }}></div>
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.3),transparent_50%)]"></div>
+            <div className="absolute bottom-0 w-full h-px bg-gradient-to-r from-transparent via-green-300 to-transparent shadow-[0_0_10px_rgba(80,158,47,0.5)]"></div>
+          </div>
+        </div>
       </section>
 
 
@@ -234,7 +234,7 @@ if (showIntro) {
 
 
       <section className="py-20 px-6 bg-gradient-to-b from-slate-200 via-slate-100 to-gray-100 relative overflow-hidden">
-      
+
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <motion.div
             className="absolute top-20 left-10 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"
@@ -281,9 +281,9 @@ if (showIntro) {
             </p>
           </motion.div>
 
-   
+
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
-            
+
             <motion.div
               className="group"
               initial={{ opacity: 0, y: 40 }}
@@ -292,7 +292,7 @@ if (showIntro) {
               transition={{ duration: 0.6, delay: 0.1 }}
             >
               <div className="bg-slate-800/50 backdrop-blur-xl rounded-2xl md:rounded-3xl overflow-hidden border border-slate-700/50 shadow-2xl hover:shadow-purple-500/20 transition-all duration-500 h-full">
-                
+
                 <div className="bg-gradient-to-br from-purple-600 via-pink-600 to-orange-500 p-4 sm:p-6 md:p-8 relative overflow-hidden">
                   <motion.div
                     className="absolute inset-0 bg-black/10"
@@ -342,7 +342,7 @@ if (showIntro) {
                   </div>
                 </div>
 
-             
+
                 <div className="bg-slate-900/50 p-3 sm:p-4 md:p-6">
                   <motion.div
                     className="w-full h-[400px] sm:h-[550px] md:h-[600px] bg-slate-800/50 rounded-xl md:rounded-2xl overflow-hidden border border-slate-700/50 shadow-inner"
@@ -362,7 +362,7 @@ if (showIntro) {
               </div>
             </motion.div>
 
-            
+
             <motion.div
               className="group"
               initial={{ opacity: 0, y: 40 }}
@@ -371,7 +371,7 @@ if (showIntro) {
               transition={{ duration: 0.6, delay: 0.2 }}
             >
               <div className="bg-slate-800/50 backdrop-blur-xl rounded-2xl md:rounded-3xl overflow-hidden border border-slate-700/50 shadow-2xl hover:shadow-blue-500/20 transition-all duration-500 h-full">
-                
+
                 <div className="bg-gradient-to-br from-blue-600 to-blue-500 p-4 sm:p-6 md:p-8 relative overflow-hidden">
                   <motion.div
                     className="absolute inset-0 bg-black/10"
@@ -421,7 +421,7 @@ if (showIntro) {
                   </div>
                 </div>
 
-               
+
                 <div className="bg-slate-900/50 p-3 sm:p-4 md:p-6">
                   <motion.div
                     className="w-full h-[400px] sm:h-[550px] md:h-[600px] bg-slate-800/50 rounded-xl md:rounded-2xl overflow-hidden border border-slate-700/50 shadow-inner flex items-center justify-center"
@@ -480,7 +480,7 @@ if (showIntro) {
       </section>
 
 
-     
+
       <section className="py-16 px-6 bg-gray-50">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">{t('home_page.activity.title')}</h2>
@@ -606,6 +606,7 @@ if (showIntro) {
                   <div className="w-14 h-14 bg-white/10 backdrop-blur-sm rounded-xl flex items-center justify-center border border-white/20">
                     <Globe className="w-8 h-8 text-white" strokeWidth={2} />
                   </div>
+
                 </div>
 
                 <div>
@@ -712,7 +713,7 @@ if (showIntro) {
 
 
 
-      
+
       <section className="py-20 px-6 bg-gradient-to-r from-slate-900 to-blue-900 text-white">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl font-bold mb-4">{t('home_page.cta.title')}</h2>
